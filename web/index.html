@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heliova — Plug-and-Play Concentrated Solar Power</title>
+<meta name="description" content="Heliova is an AIoT-enabled, plug-and-play parabolic-trough concentrated solar power system with modular scalability — smart, affordable renewable energy for every rooftop, village and island.">
+<meta name="theme-color" content="#F4F7FC">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Heliova — Bend sunlight. Plug in the future.">
+<meta property="og:image" content="assets/img/hero.jpg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-mark"><img src="assets/logo.svg" alt=""><span class="loader-bar"><i></i></span></div></div>
+<div class="cursor-glow" id="glow"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><img src="assets/logo.svg" alt="Heliova logo"><span>Heliova</span></a>
+  <nav class="links">
+    <a href="#problem" data-i18n="nav.problem">Problem</a>
+    <a href="#anatomy" data-i18n="nav.anatomy">Anatomy</a>
+    <a href="#how" data-i18n="nav.how">How it works</a>
+    <a href="#modular" data-i18n="nav.modular">Modular</a>
+    <a href="#aiot" data-i18n="nav.aiot">AIoT</a>
+    <a href="#films" data-i18n="nav.films">Films</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-r">
+    <button class="lang" id="lang" aria-label="Switch language"><span data-l="en">EN</span><span data-l="id">ID</span></button>
+    <a href="app.html?demo=1" class="btn btn-primary btn-sm"><span data-i18n="nav.cta">Launch App</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas class="hero-grid" id="heroGrid"></canvas>
+  <div class="hero-media">
+    <video id="heroVid" src="assets/video/loop.mp4" poster="assets/img/hero_loop.jpg" autoplay muted loop playsinline></video>
+    <div class="hud hud-a glass" data-float="1">
+      <span class="hud-k" data-i18n="hud.output">Live output</span>
+      <b class="mono"><span id="hudW">492</span><small> W</small></b>
+      <svg class="spark" viewBox="0 0 120 30" preserveAspectRatio="none"><path id="spark" d=""/></svg>
+    </div>
+    <div class="hud hud-b glass" data-float="2">
+      <span class="hud-k" data-i18n="hud.track">Tracking error</span>
+      <b class="mono">±<span id="hudT">0.07</span><small>°</small></b>
+      <span class="hud-ok"><i></i>AI-lock</span>
+    </div>
+    <div class="hud hud-c glass" data-float="3">
+      <span class="hud-k" data-i18n="hud.rec">Receiver</span>
+      <b class="mono"><span id="hudR">104</span><small> °C</small></b>
+      <span class="bar"><i id="hudRb"></i></span>
+    </div>
+    <div class="hud hud-d glass" data-float="4">
+      <span class="dot-live"></span><span class="mono">MOD·A1 — <span data-i18n="hud.online">online</span></span>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <span class="chip reveal"><i></i>I2ASPO 2026 · AIoT · Renewable Energy</span>
+    <h1 class="hero-title">
+      <span class="line"><span data-i18n="hero.t1">Bend sunlight.</span></span>
+      <span class="line"><span class="grad-text" data-i18n="hero.t2">Plug in the future.</span></span>
+    </h1>
+    <p class="hero-sub reveal" data-i18n="hero.sub">Heliova is an AIoT-enabled, plug-and-play parabolic-trough solar power system. Couple modules end-to-end — from one rooftop to a whole village micro-grid — and let edge AI chase every photon.</p>
+    <div class="hero-ctas reveal">
+      <a href="app.html?demo=1" class="btn btn-primary magnetic"><span data-i18n="hero.cta1">Launch live demo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#films" class="btn btn-ghost magnetic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><span data-i18n="hero.cta2">Watch the film</span></a>
+    </div>
+    <div class="stats reveal">
+      <div><b class="mono"><span class="count" data-to="32">0</span>×</b><span data-i18n="stat.1">line concentration</span></div>
+      <div><b class="mono">±<span class="count" data-to="0.1" data-dec="1">0</span>°</b><span data-i18n="stat.2">single-axis AI tracking</span></div>
+      <div><b class="mono"><span class="count" data-to="55">0</span>%</b><span data-i18n="stat.3">solar-to-useful energy*</span></div>
+      <div><b class="mono">&lt;<span class="count" data-to="3">0</span>s</b><span data-i18n="stat.4">plug-and-play discovery</span></div>
+    </div>
+  </div>
+  <a href="#problem" class="scroll-cue"><span data-i18n="hero.scroll">Scroll to explore</span><i></i></a>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
+  <span>Off-grid villages</span><b>✦</b><span>Island micro-grids</span><b>✦</b><span>Cold-chain for fishers</span><b>✦</b><span>Crop &amp; coffee drying</span><b>✦</b><span>Rural clinics</span><b>✦</b><span>Schools</span><b>✦</b><span>Solar desalination</span><b>✦</b><span>SDG 7 · 9 · 11 · 13</span><b>✦</b>
+</div></div>
+
+<!-- 01 PROBLEM -->
+<section class="sec" id="problem">
+  <div class="sec-head">
+    <span class="chip"><i></i>01 · <span data-i18n="p.chip">The problem</span></span>
+    <h2 class="split"><span data-i18n="p.t1">The sun is abundant.</span><br><span class="soft" data-i18n="p.t2">Harvesting it isn't.</span></h2>
+    <p class="lead reveal" data-i18n="p.lead">Indonesia sits on the equator, yet thousands of communities still run on diesel. Today's solar options force a hard choice between cheap-but-limited panels and powerful-but-giant power plants.</p>
+  </div>
+  <div class="grid-3">
+    <article class="card tilt reveal">
+      <span class="card-n mono">4.8<small> kWh/m²·day</small></span>
+      <h3 data-i18n="p.c1t">Sunlight left on the table</h3>
+      <p data-i18n="p.c1">Average daily solar irradiation across Indonesia — enormous potential that remains mostly untapped outside cities.</p>
+    </article>
+    <article class="card tilt reveal">
+      <span class="card-n mono">17,000<small>+ islands</small></span>
+      <h3 data-i18n="p.c2t">Grids can't reach everyone</h3>
+      <p data-i18n="p.c2">Remote islands depend on expensive, polluting diesel generators shipped across the sea, with fragile supply and noisy nights.</p>
+    </article>
+    <article class="card tilt reveal">
+      <span class="card-n mono">&gt;50<small> MW</small></span>
+      <h3 data-i18n="p.c3t">CSP only exists at mega-scale</h3>
+      <p data-i18n="p.c3">Concentrated solar power is efficient and stores heat, but it is built as huge, capital-heavy plants. Flat PV panels, meanwhile, waste most sunlight as heat.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 02 SOLUTION -->
+<section class="sec sec-solution" id="solution">
+  <div class="sol-wrap">
+    <div class="sol-img reveal-img">
+      <img src="assets/img/portrait.jpg" alt="Heliova parabolic trough concentrating sunlight" loading="lazy">
+      <div class="sol-tag glass"><img src="assets/logo.svg" alt=""><div><b>Heliova Trough</b><span data-i18n="s.tag">1 module · 3.36 m² aperture</span></div></div>
+    </div>
+    <div class="sol-copy">
+      <span class="chip"><i></i>02 · <span data-i18n="s.chip">The solution</span></span>
+      <h2 class="split"><span data-i18n="s.t1">A power plant</span><br><span class="grad-text" data-i18n="s.t2">that snaps into a row.</span></h2>
+      <p class="lead reveal" data-i18n="s.lead">Heliova shrinks a concentrated solar power plant into smart parabolic-trough modules. Each module tracks the sun, focuses light ~32× onto a receiver tube, turns it into electricity <em>and</em> usable heat — and couples to its neighbours in seconds.</p>
+      <ul class="feat">
+        <li class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><div><b data-i18n="s.f1t">Concentrate</b><span data-i18n="s.f1">Curved mirror panels focus sunlight onto an evacuated receiver tube.</span></div></li>
+        <li class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b data-i18n="s.f2t">Co-generate</b><span data-i18n="s.f2">CPV-T receiver delivers electricity plus 80–110 °C heat for drying, cooking and water.</span></div></li>
+        <li class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10v4M11 10v4"/></svg></span><div><b data-i18n="s.f3t">Store</b><span data-i18n="s.f3">The Heliova Core stores power in LiFePO₄ and heat in a phase-change tank.</span></div></li>
+        <li class="reveal"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path d="M12 8v8M8 12h8"/></svg></span><div><b data-i18n="s.f4t">Couple &amp; scale</b><span data-i18n="s.f4">Quick couplers join fluid, 48 V DC and CAN data module-to-module.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ANATOMY (scroll-scrubbed exploded view) -->
+<section class="anatomy" id="anatomy">
+  <div class="anatomy-sticky">
+    <div class="anatomy-head">
+      <span class="chip"><i></i>03 · <span data-i18n="a.chip">Anatomy</span></span>
+      <h2><span data-i18n="a.t1">Every part,</span> <span class="grad-text" data-i18n="a.t2">engineered to snap.</span></h2>
+    </div>
+    <canvas id="seq" class="seq"></canvas>
+    <svg class="callout-lines" id="calloutLines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="callouts" id="callouts"></div>
+    <div class="anatomy-progress"><i id="anaBar"></i></div>
+  </div>
+</section>
+
+<!-- 04 HOW IT WORKS -->
+<section class="sec" id="how">
+  <div class="sec-head center">
+    <span class="chip"><i></i>04 · <span data-i18n="h.chip">How it works</span></span>
+    <h2 class="split"><span data-i18n="h.t1">From photon to power</span><br><span class="soft" data-i18n="h.t2">in four intelligent steps.</span></h2>
+  </div>
+  <div class="how">
+    <div class="how-visual reveal-img">
+      <img src="assets/img/focus.jpg" alt="Sunlight rays converging on the Heliova receiver tube" loading="lazy">
+      <div class="how-badge glass"><span class="mono">DNI 914 W/m²</span><span class="mono sunc">→ 32× · 104 °C</span></div>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="step-n mono">01</span><div><h3 data-i18n="h.s1t">Track</h3><p data-i18n="h.s1">A sky camera and solar-position algorithm steer the single-axis drive. Edge AI corrects drift to within ±0.1°.</p></div></li>
+      <li class="step reveal"><span class="step-n mono">02</span><div><h3 data-i18n="h.s2t">Concentrate</h3><p data-i18n="h.s2">Eight curved mirror panels reflect parallel sunlight onto a 42 mm receiver line — about 32 suns.</p></div></li>
+      <li class="step reveal"><span class="step-n mono">03</span><div><h3 data-i18n="h.s3t">Convert &amp; store</h3><p data-i18n="h.s3">The CPV-T receiver makes DC power while its coolant loop charges the Core’s phase-change heat tank.</p></div></li>
+      <li class="step reveal"><span class="step-n mono">04</span><div><h3 data-i18n="h.s4t">Optimise</h3><p data-i18n="h.s4">Modules share energy over the row bus. AI forecasts clouds, balances loads and flags dirty mirrors.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 05 MODULAR -->
+<section class="sec sec-modular" id="modular">
+  <div class="sec-head center">
+    <span class="chip"><i></i>05 · <span data-i18n="m.chip">Modular scalability</span></span>
+    <h2 class="split"><span data-i18n="m.t1">Start with one.</span><br><span class="grad-text" data-i18n="m.t2">Grow to a village.</span></h2>
+    <p class="lead reveal" data-i18n="m.lead">Tap the empty slots to couple new modules. Each one is discovered automatically, joins the energy bus and starts tracking in sync.</p>
+  </div>
+  <div class="builder reveal">
+    <div class="builder-stage">
+      <svg id="hexStage" viewBox="-380 -300 760 600"></svg>
+      <div class="builder-tools">
+        <button class="btn btn-ghost btn-sm" data-preset="1">1</button>
+        <button class="btn btn-ghost btn-sm" data-preset="4">4</button>
+        <button class="btn btn-ghost btn-sm" data-preset="8">8</button>
+        <button class="btn btn-ghost btn-sm" data-preset="16">16</button>
+        <button class="btn btn-ghost btn-sm" data-preset="32">32</button>
+      </div>
+    </div>
+    <div class="builder-panel">
+      <div class="bp-row"><span data-i18n="m.pods">Modules connected</span><b class="mono" id="bPods">8</b></div>
+      <div class="bp-big"><b class="mono" id="bKwh">11.2</b><span data-i18n="m.kwh">kWh electricity / day</span></div>
+      <div class="bp-grid">
+        <div><b class="mono" id="bTh">20.2</b><span data-i18n="m.th">kWh heat / day</span></div>
+        <div><b class="mono" id="bHomes">7</b><span data-i18n="m.homes">rural homes powered</span></div>
+        <div><b class="mono" id="bCo2">2.8</b><span data-i18n="m.co2">t CO₂ avoided / yr</span></div>
+        <div><b class="mono" id="bCost">45.5</b><span data-i18n="m.cost">million Rp est. hardware</span></div>
+      </div>
+      <p class="fine" data-i18n="m.note">Estimates at 4.8 peak-sun-hours and design-target output (500 W<sub>e</sub> + 1.3 kW<sub>th</sub> per module). Simulated values.</p>
+    </div>
+  </div>
+  <div class="plug-img reveal-img"><img src="assets/img/plug.jpg" alt="Heliova trough modules coupling end-to-end" loading="lazy"></div>
+</section>
+
+<!-- 06 AIoT -->
+<section class="sec" id="aiot">
+  <div class="aiot">
+    <div class="aiot-copy">
+      <span class="chip"><i></i>06 · AIoT</span>
+      <h2 class="split"><span data-i18n="i.t1">A brain in every module.</span><br><span class="grad-text" data-i18n="i.t2">A fleet in your pocket.</span></h2>
+      <p class="lead reveal" data-i18n="i.lead">An ESP32-S3 edge node runs TinyML models on-device, while the Heliova app turns the whole array into a living digital twin.</p>
+      <div class="ai-cards">
+        <div class="ai-card reveal"><b data-i18n="i.c1t">Cloud nowcasting</b><span data-i18n="i.c1">Sky-camera vision predicts shading 10 minutes ahead and pre-charges storage.</span></div>
+        <div class="ai-card reveal"><b data-i18n="i.c2t">Closed-loop tracking</b><span data-i18n="i.c2">Sun-sensor feedback fused with SPA ephemeris keeps the focus locked.</span></div>
+        <div class="ai-card reveal"><b data-i18n="i.c3t">Predictive care</b><span data-i18n="i.c3">Detects mirror soiling and motor wear; auto-stows in high wind.</span></div>
+        <div class="ai-card reveal"><b data-i18n="i.c4t">Fleet energy sharing</b><span data-i18n="i.c4">Modules negotiate power over the row bus to balance loads across the grid.</span></div>
+      </div>
+      <a href="app.html?demo=1" class="btn btn-primary magnetic"><span data-i18n="i.cta">Open the dashboard</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="device reveal-img">
+      <div class="device-bar"><i></i><i></i><i></i><span class="mono">heliova.app/dashboard</span></div>
+      <iframe src="app.html?demo=1&embed=1" title="Heliova dashboard preview" loading="lazy" tabindex="-1"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- 07 IMPACT -->
+<section class="sec" id="impact">
+  <div class="sec-head">
+    <span class="chip"><i></i>07 · <span data-i18n="x.chip">Impact</span></span>
+    <h2 class="split"><span data-i18n="x.t1">Built for the places</span><br><span class="soft" data-i18n="x.t2">the grid forgot.</span></h2>
+  </div>
+  <div class="bento">
+    <div class="bento-a reveal-img"><img src="assets/img/array.jpg" alt="Rows of Heliova trough modules powering a village" loading="lazy"><div class="bento-cap glass"><b class="mono">48 modules</b><span data-i18n="x.cap">≈ 115 kWh/day · one island village</span></div></div>
+    <div class="bento-card reveal"><span class="uc-ico">⚡</span><b data-i18n="x.u1t">Village micro-grids</b><span data-i18n="x.u1">Night-time light and phone charging without diesel.</span></div>
+    <div class="bento-card reveal"><span class="uc-ico">❄</span><b data-i18n="x.u2t">Cold-chain for fishers</b><span data-i18n="x.u2">Keep the catch fresh, raise income per trip.</span></div>
+    <div class="bento-card reveal"><span class="uc-ico">☕</span><b data-i18n="x.u3t">Crop &amp; coffee drying</b><span data-i18n="x.u3">Stored solar heat replaces firewood dryers.</span></div>
+    <div class="bento-card reveal"><span class="uc-ico">✚</span><b data-i18n="x.u4t">Clinics &amp; schools</b><span data-i18n="x.u4">Reliable power for vaccines, lights and laptops.</span></div>
+    <div class="sdg reveal">
+      <span data-i18n="x.sdg">Aligned with UN SDGs</span>
+      <div class="sdg-row"><i style="--c:#FCC30B">7</i><i style="--c:#FD6925">9</i><i style="--c:#FD9D24">11</i><i style="--c:#3F7E44">13</i></div>
+    </div>
+  </div>
+  <div class="compare reveal">
+    <table>
+      <thead><tr><th></th><th data-i18n="x.th1">Flat PV panel</th><th data-i18n="x.th2">Utility CSP plant</th><th class="hl">Heliova</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="x.r1">Scale</td><td>W – MW</td><td>&gt; 50 MW</td><td class="hl">500 W → MW, modular</td></tr>
+        <tr><td data-i18n="x.r2">Output</td><td data-i18n="x.r2a">Electricity only</td><td data-i18n="x.r2b">Electricity (turbine)</td><td class="hl" data-i18n="x.r2c">Electricity + usable heat</td></tr>
+        <tr><td data-i18n="x.r3">Storage</td><td data-i18n="x.r3a">Add-on battery</td><td data-i18n="x.r3b">Molten salt</td><td class="hl" data-i18n="x.r3c">Built-in battery + PCM</td></tr>
+        <tr><td data-i18n="x.r4">Installation</td><td data-i18n="x.r4a">Electrician + wiring</td><td data-i18n="x.r4b">Years of construction</td><td class="hl" data-i18n="x.r4c">Snap in, auto-configures</td></tr>
+        <tr><td data-i18n="x.r5">Intelligence</td><td data-i18n="x.r5a">Inverter logs</td><td data-i18n="x.r5b">Central SCADA</td><td class="hl" data-i18n="x.r5c">Edge AI in every module</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 08 FILMS -->
+<section class="sec sec-films" id="films">
+  <div class="sec-head center">
+    <span class="chip"><i></i>08 · <span data-i18n="f.chip">Films</span></span>
+    <h2 class="split"><span data-i18n="f.t1">See Heliova</span> <span class="grad-text" data-i18n="f.t2">in motion.</span></h2>
+  </div>
+  <div class="films">
+    <div class="film-main reveal-img">
+      <video id="filmMain" src="assets/video/heliova_film_en.mp4" data-lang-src="assets/video/heliova_film_{l}.mp4" poster="assets/img/film_poster.jpg" controls playsinline preload="none"></video>
+      <span class="film-label glass mono">FILM · 16:9</span>
+    </div>
+    <div class="film-side">
+      <div class="film-reel reveal-img"><video src="assets/video/heliova_reel_en.mp4" data-lang-src="assets/video/heliova_reel_{l}.mp4" poster="assets/img/reel_poster.jpg" controls playsinline preload="none" muted></video><span class="film-label glass mono">REEL · 9:16</span></div>
+      <div class="film-mini reveal"><b data-i18n="f.d1">Cinematic teaser</b><span data-i18n="f.d2">Rendered entirely in Blender Cycles from the parametric CAD of the Heliova trough module.</span><a class="dl" href="assets/print/heliova_poster.pdf" data-i18n="f.poster">Download poster (A2) →</a><a class="dl" href="assets/print/heliova_brochure.pdf" data-i18n="f.brochure">Download brochure →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 SPECS -->
+<section class="sec" id="specs">
+  <div class="sec-head">
+    <span class="chip"><i></i>09 · <span data-i18n="sp.chip">Specifications</span></span>
+    <h2 class="split"><span data-i18n="sp.t1">Module at a glance.</span></h2>
+  </div>
+  <div class="specs">
+    <div class="spec-img reveal-img"><img src="assets/img/cutout.webp" alt="Heliova trough module" loading="lazy"></div>
+    <dl class="spec-list">
+      <div class="reveal"><dt data-i18n="sp.k1">Module aperture</dt><dd class="mono">2.40 × 1.40 m · 3.36 m²</dd></div>
+      <div class="reveal"><dt data-i18n="sp.k2">Concentrator</dt><dd class="mono">Parabolic trough · f 0.35 m</dd></div>
+      <div class="reveal"><dt data-i18n="sp.k3">Concentration</dt><dd class="mono">~32× line focus</dd></div>
+      <div class="reveal"><dt data-i18n="sp.k4">Electrical (target)</dt><dd class="mono">500 W<sub>e</sub> @ 1000 W/m²</dd></div>
+      <div class="reveal"><dt data-i18n="sp.k5">Thermal (target)</dt><dd class="mono">1.3 kW<sub>th</sub> · 80–110 °C</dd></div>
+      <div class="reveal"><dt data-i18n="sp.k6">Tracking</dt><dd class="mono">Single-axis · ±0.1°</dd></div>
+      <div class="reveal"><dt data-i18n="sp.k7">Storage</dt><dd class="mono">Core: 5 kWh LiFePO₄ + 10 kWh<sub>th</sub></dd></div>
+      <div class="reveal"><dt data-i18n="sp.k8">Connectivity</dt><dd class="mono">48 V DC bus · CAN · LoRa/Wi-Fi</dd></div>
+      <div class="reveal"><dt data-i18n="sp.k9">Footprint</dt><dd class="mono">2.9 × 1.4 m · H 1.95 m</dd></div>
+      <div class="reveal"><dt data-i18n="sp.k10">Target cost</dt><dd class="mono">≈ Rp 9 jt / module</dd></div>
+    </dl>
+  </div>
+  <p class="fine center" data-i18n="sp.note">*Prototype design targets, derived from optical and thermal simulation. Field validation in progress.</p>
+</section>
+
+<!-- 10 FAQ -->
+<section class="sec" id="faq">
+  <div class="sec-head center">
+    <span class="chip"><i></i>10 · FAQ</span>
+    <h2 class="split"><span data-i18n="q.t1">Questions, answered.</span></h2>
+  </div>
+  <div class="faq">
+    <details class="reveal"><summary data-i18n="q.1q">Why concentrate sunlight instead of using flat panels?</summary><p data-i18n="q.1a">A trough focuses sunlight onto one line, so a narrow high-efficiency receiver does the work of a large panel and captures the heat panels waste. Heliova delivers electricity and stored heat from the same square metre.</p></details>
+    <details class="reveal"><summary data-i18n="q.2q">What does “plug-and-play” mean in practice?</summary><p data-i18n="q.2a">Slide a new module onto the row rails. Quick couplers join the receiver line, the 48 V DC bus and the CAN data line; the module is discovered, assigned an ID and starts tracking in under three seconds.</p></details>
+    <details class="reveal"><summary data-i18n="q.3q">Does it still work on cloudy days?</summary><p data-i18n="q.3a">Concentrators need direct sunlight, so AI nowcasting pre-charges storage before clouds arrive and the battery + PCM tank buffer the gap. In hybrid sites, Heliova can share a bus with flat PV.</p></details>
+    <details class="reveal"><summary data-i18n="q.4q">How is it kept affordable?</summary><p data-i18n="q.4a">Standard curved mirror panels, a single receiver tube, mass-producible frames and open-source firmware keep the bill of materials low, while modularity lets communities buy capacity one module at a time.</p></details>
+    <details class="reveal"><summary data-i18n="q.5q">Is the receiver safe to be around?</summary><p data-i18n="q.5a">The focal line sits inside an evacuated glass tube. In high wind, maintenance mode or on app command, the drive rotates the trough face-down to a safe stow position within seconds.</p></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"><img src="assets/img/array.jpg" alt="" loading="lazy"></div>
+  <div class="cta-in glass">
+    <img src="assets/logo.svg" alt="" class="cta-logo">
+    <h2><span data-i18n="c.t1">Every rooftop a power plant.</span><br><span class="grad-text" data-i18n="c.t2">Every village a grid.</span></h2>
+    <p data-i18n="c.p">Explore the live digital twin of a 24-module Heliova array — running in demo mode right in your browser.</p>
+    <div class="hero-ctas center">
+      <a href="app.html?demo=1" class="btn btn-primary magnetic"><span data-i18n="c.b1">Try demo mode</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#films" class="btn btn-ghost magnetic"><span data-i18n="c.b2">Watch the film</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a href="#top" class="brand"><img src="assets/logo.svg" alt=""><span>Heliova</span></a>
+    <p data-i18n="ft.p">An AIoT-Enabled Plug-and-Play Concentrated Solar Power System with Modular Scalability for Smart and Affordable Renewable Energy.</p>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Team Heliova · I2ASPO 2026</span>
+    <span class="mono" data-i18n="ft.d">Prototype concept · simulated data in demo mode</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

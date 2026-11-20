@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heliova Dashboard</title>
+<meta name="theme-color" content="#F3F7FD">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side glass">
+    <a href="index.html" class="brand"><img src="assets/logo.svg" alt=""><span>Heliova</span></a>
+    <div class="site-pick">
+      <span class="k" data-i18n="app.site">Site</span>
+      <b>Sumba Timur · Hub 01</b>
+      <span class="mono sub">24 modules · 3 rows</span>
+    </div>
+    <nav class="menu">
+      <button data-view="overview" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span data-i18n="app.n1">Overview</span></button>
+      <button data-view="twin"><svg viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg><span data-i18n="app.n2">Digital twin</span></button>
+      <button data-view="array"><svg viewBox="0 0 24 24"><path d="M7 3.5 11 5.8v4.4L7 12.5 3 10.2V5.8zM17 3.5l4 2.3v4.4l-4 2.3-4-2.3V5.8zM12 12.2l4 2.3v4.4l-4 2.3-4-2.3v-4.4z"/></svg><span data-i18n="app.n3">Array</span></button>
+      <button data-view="forecast"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 7-9"/><path d="M15 5h4v4"/></svg><span data-i18n="app.n4">AI forecast</span></button>
+      <button data-view="care"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span data-i18n="app.n5">Maintenance</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="edge-card">
+        <span class="dot-live"></span>
+        <div><b data-i18n="app.edge">Edge sync</b><span class="mono" id="syncT">12 ms · LoRa + Wi-Fi</span></div>
+      </div>
+      <a class="back" href="index.html">← heliova.app</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <span class="crumb mono" id="crumb">HUB 01 / OVERVIEW</span>
+        <h1 id="viewTitle" data-i18n="app.n1">Overview</h1>
+      </div>
+      <div class="top-r">
+        <span class="demo-pill"><i></i>DEMO MODE</span>
+        <span class="wx glass"><b class="mono" id="wxDni">912</b><small>W/m² DNI</small><span class="sep"></span><b class="mono" id="wxT">31°</b><span class="sep"></span><b class="mono" id="wxWind">3.2</b><small>m/s</small></span>
+        <span class="clock mono" id="clock">10:24</span>
+        <button class="lang" id="lang"><span data-l="en">EN</span><span data-l="id">ID</span></button>
+        <span class="avatar">TH</span>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="view on" id="v-overview">
+      <div class="kpis">
+        <div class="kpi hero-kpi"><span class="k" data-i18n="app.k1">Array power now</span><b class="mono"><span id="kPow">4.62</span><small> kW</small></b><span class="delta up" id="kPowD">▲ 6.1% vs yesterday</span><canvas class="kspark" id="sp1"></canvas></div>
+        <div class="kpi"><span class="k" data-i18n="app.k2">Energy today</span><b class="mono"><span id="kE">14.8</span><small> kWh</small></b><span class="delta" data-i18n="app.k2d">electric</span></div>
+        <div class="kpi"><span class="k" data-i18n="app.k3">Heat stored</span><b class="mono"><span id="kH">27.3</span><small> kWh<sub>th</sub></small></b><span class="delta sun" data-i18n="app.k3d">PCM tanks 68%</span></div>
+        <div class="kpi"><span class="k" data-i18n="app.k4">Battery</span><b class="mono"><span id="kSoc">81</span><small>%</small></b><div class="soc"><i id="kSocB"></i></div></div>
+        <div class="kpi"><span class="k" data-i18n="app.k5">CO₂ avoided</span><b class="mono"><span id="kCo2">11.6</span><small> kg</small></b><span class="delta up" data-i18n="app.k5d">today</span></div>
+      </div>
+      <div class="row r1">
+        <div class="panel big">
+          <div class="ph"><div><b data-i18n="app.p1">Power &amp; irradiance — today</b><span class="mono sub">kW · W/m²</span></div><div class="legend"><span><i style="--c:var(--blue)"></i><span data-i18n="app.l1">Electric</span></span><span><i style="--c:var(--sun)"></i><span data-i18n="app.l2">Thermal</span></span><span><i style="--c:#B8C4D8"></i>DNI</span></div></div>
+          <canvas id="chMain" class="chart"></canvas>
+        </div>
+        <div class="panel">
+          <div class="ph"><div><b data-i18n="app.p2">Sun tracking</b><span class="mono sub" id="trkSub">AZ 74.2° · EL 51.8°</span></div><span class="tag ok">AI-LOCK</span></div>
+          <svg id="polar" viewBox="-110 -110 220 220" class="polar"></svg>
+          <div class="trk-stats"><div><span data-i18n="app.err">Error</span><b class="mono" id="trkErr">0.07°</b></div><div><span data-i18n="app.conc">Concentration</span><b class="mono">32×</b></div><div><span data-i18n="app.rec">Receiver</span><b class="mono" id="trkRec">412 °C</b></div></div>
+        </div>
+      </div>
+      <div class="row r2">
+        <div class="panel">
+          <div class="ph"><div><b data-i18n="app.p3">Array health</b><span class="mono sub">24 / 24 online</span></div><button class="link-btn" data-goto="array" data-i18n="app.open">Open →</button></div>
+          <svg id="miniHex" viewBox="-100 -30 790 200" class="minihex"></svg>
+        </div>
+        <div class="panel ai">
+          <div class="ph"><div><b>Helio AI</b><span class="mono sub" data-i18n="app.p4s">insights · last 15 min</span></div><span class="tag blue">TinyML</span></div>
+          <ul class="insights" id="insights"></ul>
+        </div>
+        <div class="panel">
+          <div class="ph"><div><b data-i18n="app.p5">Energy flow</b><span class="mono sub" data-i18n="app.p5s">live split</span></div></div>
+          <div class="flow">
+            <div class="fl-node src"><b class="mono" id="fSrc">4.62 kW</b><span data-i18n="app.f1">Modules</span></div>
+            <svg class="fl-lines" viewBox="0 0 200 160" preserveAspectRatio="none"><path class="fp" d="M0 80 C80 80 100 20 200 20"/><path class="fp" d="M0 80 C80 80 100 80 200 80"/><path class="fp" d="M0 80 C80 80 100 140 200 140"/></svg>
+            <div class="fl-outs">
+              <div class="fl-node"><b class="mono" id="fLoad">2.95 kW</b><span data-i18n="app.f2">Homes &amp; clinic</span></div>
+              <div class="fl-node"><b class="mono" id="fBat">1.21 kW</b><span data-i18n="app.f3">Battery charge</span></div>
+              <div class="fl-node"><b class="mono" id="fCold">0.46 kW</b><span data-i18n="app.f4">Cold storage</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIGITAL TWIN -->
+    <section class="view" id="v-twin">
+      <div class="row twin">
+        <div class="panel twin-stage">
+          <model-viewer id="mv" src="assets/model/heliova_trough.glb" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="14deg" shadow-intensity="0.9" shadow-softness="1" exposure="1.05" environment-image="neutral" camera-orbit="30deg 70deg 8.5m" camera-target="-0.4m 0.9m 0m" field-of-view="30deg" interaction-prompt="none" alt="Heliova pod digital twin">
+            <button class="hot" slot="hotspot-rec" data-position="0.5 1.3 0" data-normal="0 1 0"><i></i><span data-i18n="app.h1">Receiver 104 °C</span></button>
+            <button class="hot" slot="hotspot-aiot" data-position="-1.84 1.05 -0.18" data-normal="0 1 0"><i></i><span data-i18n="app.h2">Heliova Core</span></button>
+            <button class="hot" slot="hotspot-conn" data-position="1.45 1.25 0" data-normal="1 0 0"><i></i><span data-i18n="app.h3">Quick coupler</span></button>
+          </model-viewer>
+          <div class="twin-hud glass"><span class="mono">MOD·A1</span><b data-i18n="app.tw">Live digital twin</b></div>
+          <div class="twin-actions">
+            <button class="btn btn-ghost btn-sm" data-act="cal" data-i18n="app.a1">Calibrate</button>
+            <button class="btn btn-ghost btn-sm" data-act="defocus" data-i18n="app.a2">Defocus</button>
+            <button class="btn btn-primary btn-sm" data-act="stow" data-i18n="app.a3">Stow safely</button>
+          </div>
+        </div>
+        <div class="panel tele">
+          <div class="ph"><div><b data-i18n="app.tl">Telemetry · MOD·A1</b><span class="mono sub">fw 3.0.2 · uptime 41 d</span></div><span class="tag ok">ONLINE</span></div>
+          <div class="tele-list" id="tele"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARRAY -->
+    <section class="view" id="v-array">
+      <div class="row twin">
+        <div class="panel arr-stage">
+          <div class="ph"><div><b data-i18n="app.ar">Trough array · 24 modules</b><span class="mono sub" data-i18n="app.ars">colour = output now</span></div><button class="btn btn-primary btn-sm" id="plugBtn"><span data-i18n="app.plug">+ Couple new module</span></button></div>
+          <svg id="bigHex" viewBox="-115 -50 960 300" class="bighex"></svg>
+          <div class="scale"><span>0 W</span><i></i><span>520 W</span></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><div><b id="podTitle">MOD·A1</b><span class="mono sub" data-i18n="app.sel">selected module</span></div></div>
+          <div class="tele-list" id="podTele"></div>
+          <div class="ph mt"><div><b data-i18n="app.log">Plug-and-play log</b><span class="mono sub">CAN · 250 kbps</span></div></div>
+          <pre class="log mono" id="plugLog">[10:02:11] bus ok · 24 nodes · 48.2 V
+[10:02:11] sync tracker clock ±2 ms</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORECAST -->
+    <section class="view" id="v-forecast">
+      <div class="row r1">
+        <div class="panel big">
+          <div class="ph"><div><b data-i18n="app.fc">48-hour energy forecast</b><span class="mono sub" data-i18n="app.fcs">AI ensemble · 80% band</span></div><div class="legend"><span><i style="--c:var(--blue)"></i><span data-i18n="app.fc1">Forecast</span></span><span><i style="--c:var(--ink)"></i><span data-i18n="app.fc2">Actual</span></span></div></div>
+          <canvas id="chFc" class="chart"></canvas>
+        </div>
+        <div class="panel">
+          <div class="ph"><div><b data-i18n="app.sky">Sky camera nowcast</b><span class="mono sub">fisheye · 1 fps</span></div><span class="tag sunt">T-10 min</span></div>
+          <canvas id="sky" class="sky"></canvas>
+          <p class="sky-note" data-i18n="app.skyn">Cloud cell moving 14 km/h NE. Expected shading 13:40–13:52. Battery pre-charge scheduled.</p>
+        </div>
+      </div>
+      <div class="row r3">
+        <div class="panel"><div class="ph"><b data-i18n="app.rc">Recommendations</b></div>
+          <ul class="recs">
+            <li><b>13:25</b><span data-i18n="app.rc1">Raise battery target to 92% before cloud pass.</span><button class="mini" data-i18n="app.apply">Apply</button></li>
+            <li><b>15:00</b><span data-i18n="app.rc2">Shift cold-storage compressor load to peak window.</span><button class="mini" data-i18n="app.apply">Apply</button></li>
+            <li><b>Tmrw</b><span data-i18n="app.rc3">Clear-sky day: schedule coffee drying batch (PCM 100%).</span><button class="mini" data-i18n="app.apply">Apply</button></li>
+          </ul>
+        </div>
+        <div class="panel"><div class="ph"><b data-i18n="app.acc">Model accuracy</b></div>
+          <div class="acc"><div><b class="mono">6.8%</b><span>MAPE · day-ahead</span></div><div><b class="mono">92%</b><span data-i18n="app.acc2">cloud events caught</span></div><div><b class="mono">+9.4%</b><span data-i18n="app.acc3">yield vs fixed schedule</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAINTENANCE -->
+    <section class="view" id="v-care">
+      <div class="row r1">
+        <div class="panel big">
+          <div class="ph"><div><b data-i18n="app.soil">Mirror cleanliness by module</b><span class="mono sub" data-i18n="app.soils">vision-estimated reflectance</span></div></div>
+          <div class="bars" id="soil"></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><b data-i18n="app.tasks">Upcoming</b></div>
+          <ol class="tl" id="tasks">
+            <li class="warn"><b data-i18n="app.t1">Clean mirrors · MOD C2, C5</b><span data-i18n="app.t1d">Reflectance &lt; 88% · −6% output</span></li>
+            <li><b data-i18n="app.t2">Drive gearbox check · MOD B4</b><span data-i18n="app.t2d">Current draw +12% vs fleet</span></li>
+            <li class="ok"><b data-i18n="app.t3">Firmware 2.4.2 rollout</b><span data-i18n="app.t3d">OTA · staged by ring, tonight</span></li>
+            <li><b data-i18n="app.t4">Wind auto-stow test</b><span data-i18n="app.t4d">Monthly · Sun 06:00</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- assistant -->
+  <button class="ask" id="askBtn"><span class="orb"></span><span data-i18n="app.ask">Ask Helio</span></button>
+  <div class="chat glass" id="chat">
+    <div class="chat-h"><span class="orb"></span><div><b>Helio</b><span data-i18n="app.ch">Heliova AI assistant · demo</span></div><button id="chatX" aria-label="Close">×</button></div>
+    <div class="chat-b" id="chatB"></div>
+    <div class="chips" id="chips"></div>
+    <form class="chat-f" id="chatF"><input id="chatI" placeholder="Ask about your array…" autocomplete="off"><button class="send" aria-label="Send">➤</button></form>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

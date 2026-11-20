@@ -1,0 +1,1 @@
+{"hosting":{"public":"web","ignore":["**/.*"],"cleanUrls":true,"headers":[{"source":"**/*.@(webp|jpg|png|mp4|glb)","headers":[{"key":"Cache-Control","value":"public,max-age=604800"}]}]}}

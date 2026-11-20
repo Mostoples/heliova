@@ -1,0 +1,12 @@
+# raw Blender frames / intermediates (regenerate with blender/render_*.sh)
+renders/
+video/build/
+video/build2/
+video/*.mp4
+video/*.wav
+__pycache__/
+*.pyc
+*.blend1
+.firebase/
+firebase-debug.log
+.env*
