@@ -219,14 +219,14 @@
   const N = 120, frames = [];
   const seq = $('#seq'), sx = seq.getContext('2d');
   const CALL = [
-    { k: 'receiver', p: [0.462, 0.134], side: 'R', n: '01', t: 'a.c1t', d: 'a.c1' },
-    { k: 'mirror', p: [0.40, 0.31], side: 'L', n: '02', t: 'a.c2t', d: 'a.c2' },
-    { k: 'azimuth', p: [0.50, 0.447], side: 'R', n: '03', t: 'a.c3t', d: 'a.c3' },
-    { k: 'aiot', p: [0.528, 0.70], side: 'R', n: '04', t: 'a.c4t', d: 'a.c4' },
-    { k: 'edge', p: [0.478, 0.783], side: 'L', n: '05', t: 'a.c5t', d: 'a.c5' },
-    { k: 'pcm', p: [0.53, 0.79], side: 'R', n: '06', t: 'a.c6t', d: 'a.c6' },
-    { k: 'battery', p: [0.455, 0.808], side: 'L', n: '07', t: 'a.c7t', d: 'a.c7' },
-    { k: 'conn', p: [0.577, 0.876], side: 'R', n: '08', t: 'a.c8t', d: 'a.c8' },
+    { k: 'receiver', p: [0.566, 0.207], side: 'R', n: '01', t: 'a.c1t', d: 'a.c1' },
+    { k: 'mirror', p: [0.624, 0.450], side: 'L', n: '02', t: 'a.c2t', d: 'a.c2' },
+    { k: 'rib', p: [0.563, 0.515], side: 'L', n: '03', t: 'a.c3t', d: 'a.c3' },
+    { k: 'drive', p: [0.891, 0.603], side: 'R', n: '04', t: 'a.c4t', d: 'a.c4' },
+    { k: 'coupler', p: [0.869, 0.264], side: 'R', n: '05', t: 'a.c5t', d: 'a.c5' },
+    { k: 'dome', p: [0.261, 0.345], side: 'L', n: '06', t: 'a.c6t', d: 'a.c6' },
+    { k: 'pcm', p: [0.277, 0.546], side: 'L', n: '07', t: 'a.c7t', d: 'a.c7' },
+    { k: 'rail', p: [0.550, 0.840], side: 'R', n: '08', t: 'a.c8t', d: 'a.c8' },
   ];
   const CTEXT = {
     'a.c1t': 'CPV-T receiver tube', 'a.c1': 'Evacuated glass envelope around a PV strip and coolant channel.',
@@ -280,7 +280,7 @@
     CALL.forEach(c => {
       const px = (f.ox + c.p[0] * iw * f.s) / d, py = (f.oy + c.p[1] * ih * f.s) / d;
       const list = c.side === 'L' ? L : R, idx = list.indexOf(c);
-      const top0 = mobile ? vh * 0.30 : vh * 0.24, step = mobile ? (vh * 0.62) / list.length : (vh * 0.66) / list.length;
+      const top0 = mobile ? vh * 0.30 : (c.side === 'L' ? vh * 0.42 : vh * 0.22), step = mobile ? (vh * 0.62) / list.length : (c.side === 'L' ? (vh * 0.5) : (vh * 0.7)) / list.length;
       const cy = top0 + idx * step;
       const cw = mobile ? 180 : 250;
       const cxp = c.side === 'L' ? (mobile ? 8 : Math.max(20, px - (mobile ? 0 : vw * 0.17) - cw - 120)) : (mobile ? vw - cw - 8 : Math.min(vw - cw - 20, px + vw * 0.17 + 120));

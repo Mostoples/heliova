@@ -699,7 +699,7 @@ def s_explode(C, t):
 
 @shot('plug', 120, 'plug', sun=(36, 215))
 def s_plug(C, t):
-    track_all(C, -18)
+    track_all(C, track_to_sun(C.sun_dir))
     for i, e in enumerate(C.inst):
         x0 = (i + 1) * D['pitch']
         v = smooth((t - 0.1 - i * 0.22) / 0.26)
@@ -707,8 +707,14 @@ def s_plug(C, t):
         e.hide_render = v <= 0
     flash = sum(math.exp(-((t - (0.36 + i * 0.22)) / 0.035) ** 2) for i in range(len(C.inst)))
     bpy.data.materials['led'].node_tree.nodes['Emission'].inputs['Strength'].default_value = 2.2 + 14 * flash
-    u = ease(t)
-    aim(C.cam, vlerp((1.5, -5.6, 2.2), (3.6, -6.4, 2.6), u), (lerp(2.2, 3.6, u), 0, 0.85), lens=34, fstop=9)
+    # follow each coupler joint as it locks: low 3/4 view, shallow focus on the joint
+    jx = D['L'] / 2 + 0.25
+    joints = [jx + i * D['pitch'] for i in range(len(C.inst))]
+    k = smooth((t - 0.30) / 0.55)
+    tx = lerp(joints[0], joints[-1], k)
+    tg = Vector((tx, 0.0, 1.15))
+    pos = tg + Vector((lerp(-1.9, -1.5, ease(t)), -3.3, 0.45))
+    aim(C.cam, pos, tg, lens=35, fstop=4.0, focus=(tg - pos).length)
 
 
 @shot('field', 144, 'field', sun=(30, 225), haze=1.3)
@@ -735,13 +741,13 @@ def s_portrait(C, t):
 
 @shot('cutout', 1, 'single', sun=(38, 205))
 def s_cutout(C, t):
-    track_all(C, -22)
+    track_all(C, 24)
     aim(C.cam, (3.4, -5.8, 2.1), (-0.35, 0, 0.75), lens=45)
 
 
 @shot('cutex', 1, 'single', sun=(38, 205))
 def s_cutex(C, t):
-    track_all(C, -20)
+    track_all(C, 22)
     set_explode(C.P, 1.0)
     aim(C.cam, (3.6, -7.0, 3.0), (-0.4, 0, 1.4), lens=40)
 

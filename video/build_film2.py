@@ -58,10 +58,10 @@ html,body{width:__W__px;height:__H__px;background:transparent;font-family:'Plus 
 .scrim{position:absolute;left:0;bottom:0;width:70%;height:70%;background:radial-gradient(ellipse 88% 88% at 0% 100%,rgba(246,249,255,.95),rgba(246,249,255,.82) 42%,rgba(246,249,255,.4) 62%,rgba(246,249,255,0) 80%)}
 .cap{position:absolute;left:110px;bottom:118px;max-width:1100px}
 .ln{width:96px;height:3px;border-radius:3px;background:linear-gradient(90deg,#2F7BFF,#FF9A1F);margin-bottom:22px}
-.k{font:600 21px 'JetBrains Mono';text-shadow:0 0 12px #fff;letter-spacing:.2em;text-transform:uppercase;color:#1646D6;margin-bottom:14px}
+.k{font:700 23px 'JetBrains Mono';text-shadow:0 0 14px #fff,0 0 4px #fff;letter-spacing:.18em;text-transform:uppercase;color:#0E35B0;margin-bottom:14px}
 h1{font-size:80px;line-height:1.0;letter-spacing:-.045em;font-weight:800;text-shadow:0 2px 30px rgba(255,255,255,.6)}
-.g{background:linear-gradient(100deg,#1646D6,#2F7BFF 55%,#FF9A1F);-webkit-background-clip:text;color:transparent;text-shadow:none}
-.s{font-size:26px;font-weight:600;color:#33415E;margin-top:18px}
+.g{background:linear-gradient(100deg,#0F3BC0,#2463E8 62%,#C96400);-webkit-background-clip:text;color:transparent;text-shadow:none}
+.s{font-size:26px;font-weight:600;color:#26324D;margin-top:18px;text-shadow:0 0 10px rgba(255,255,255,.9)}
 .d{margin-left:-.12em}
 .logo{position:absolute;right:76px;top:60px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:28px;letter-spacing:-.02em;opacity:.92}
 .logo img{width:42px}
@@ -211,7 +211,7 @@ def music(dur, hits, whooshes, path):
 
 
 # ---------------------------------------------------------------- film
-GRADE = ("split[a][b];[b]curves=all='0/0 0.76/0 1/1',gblur=sigma=26[g];[a][g]blend=all_mode=screen:all_opacity=0.5,"
+GRADE = ("split[a][b];[b]curves=all='0/0 0.9/0 1/1',gblur=sigma=24[g];[a][g]blend=all_mode=screen:all_opacity=0.32,"
          "eq=contrast=1.04:saturation=1.07,unsharp=5:5:0.35,noise=alls=3:allf=t+u")
 SCENES = [('logo_in', None), ('dawn', 'dawn'), ('glide', 'glide'), ('tube', 'tube'), ('track', 'track'), ('explode', 'explode'),
           ('plug', 'plug'), ('app', 'app'), ('field', 'field'), ('hero', None), ('logo_out', None)]

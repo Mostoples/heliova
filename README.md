@@ -28,6 +28,28 @@ python print/render_print.py                    # poster + brosur
 firebase deploy --only hosting                  # deploy (project: heliova-id)
 ```
 
+
+## v2 — Parabolic trough (desain aktif)
+Desain produk sekarang berupa **modul parabolic trough** plug-and-play (2,4 × 1,4 m, ~32× line focus, tracking satu sumbu) dengan **Heliova Core** (AIoT + LiFePO₄ + tangki PCM) di ujung tiap baris. Desain pod heksagonal v1 tetap ada di `blender/heliova.py` sebagai arsip.
+
+| File | Isi |
+|---|---|
+| `blender/trough.py` | Model trough parametrik, 11 shot sinematik (intro/outro logo 3D, dawn, glide, tube, track, explode, plug, field, hero, loop) + still. |
+| `blender/render_v2.sh` | Render semua shot + still v2 ke `renders/v2/` (auto-resume). |
+| `blender/make_assets2.py` | Render v2 → aset web/cetak + posisi label anatomi. |
+| `video/build_film2.py` | Film sinematik v2 (≈50 s) + reel 9:16 (≈21 s), EN/ID, dengan bloom, grain, glow matahari, musik + SFX. |
+| `blender/update_v2_*.py` | Skrip satu kali yang mengganti teks web/app/cetak ke desain trough. |
+
+```bash
+bash blender/render_v2.sh                 # ±3 jam di RTX 3070 Ti
+python blender/make_assets2.py
+python blender/serve.py web               # lalu, di terminal lain:
+python video/build_film.py en app && python video/build_film.py id app
+python video/build_film2.py en all && python video/build_film2.py id all
+python print/shot_app.py && python print/render_print.py
+```
+Angka v2 (target desain, bukan hasil uji): 500 W<sub>e</sub> + 1,3 kW<sub>th</sub> per modul, ≈55% surya-ke-energi berguna, ≈ Rp 9 jt/modul, ≈1,2 t CO₂/modul/tahun.
+
 ## Asumsi yang perlu dicek tim
 - **Angka performa adalah target desain/simulasi, bukan hasil uji lapangan:** 250 W_e + 450 W_th per pod, ~200 suns, efisiensi gabungan 72%, ±0,1°, biaya ≈ Rp 6,5 jt/pod, CO₂ 0,55 t/pod/tahun. Sesuaikan dengan data prototipe nyata.
 - Fakta latar: iradiasi rata-rata Indonesia ±4,8 kWh/m²/hari (ESDM), 17.000+ pulau, PLTS CSP komersial umumnya >50 MW.

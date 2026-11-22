@@ -125,7 +125,7 @@ body{padding:64px 84px 56px}
 .brand h1{font-size:150px}.brand img{width:116px}
 .full-t{font-size:35px;margin-top:20px}
 .meta{margin-top:20px}
-.c3 .ana{aspect-ratio:1/.86}
+.c3 .ana{aspect-ratio:16/9}
 .c3 .img[style*="1/1.02"]{aspect-ratio:1/.84!important}
 .c3 .nov div{padding:16px 20px}.nov b{font-size:23px}.nov span{font-size:19px}
 .c3 .lead{font-size:21.5px}
@@ -180,7 +180,7 @@ html{width:2100px;overflow:hidden}body{width:2283px;zoom:.92}
     </div>
   </div>
   <div class="box col">
-    <div class="sh"><span class="num">4</span><div class="t"><span class="k">Anatomy · digital twin</span><h3>Engineered to snap.</h3></div></div>
+    <div class="sh"><span class="num">4</span><div class="t"><span class="k">Anatomy · digital twin</span><h3>Engineered to couple.</h3></div></div>
     <div class="img ana" id="ana"><img src="v2_explode.jpg" alt=""></div>
     <div class="legend">
       <div><i>01</i><span><b>CPV-T receiver tube</b>evacuated glass</span></div>
@@ -252,7 +252,7 @@ html{width:2100px;overflow:hidden}body{width:2283px;zoom:.92}
       <tr><td>Scale</td><td>W – MW</td><td>&gt; 50 MW</td><td class="hl">500 W → MW</td></tr>
       <tr><td>Output</td><td>Electricity</td><td>Electricity</td><td class="hl">Power + heat</td></tr>
       <tr><td>Storage</td><td>Add-on</td><td>Molten salt</td><td class="hl">Built-in + PCM</td></tr>
-      <tr><td>Install</td><td>Wiring</td><td>Years</td><td class="hl">Snap-in</td></tr>
+      <tr><td>Install</td><td>Wiring</td><td>Years</td><td class="hl">Couple-in</td></tr>
       <tr><td>Intelligence</td><td>Logs</td><td>SCADA</td><td class="hl">Edge AI / row</td></tr>
     </table>
   </div>
@@ -266,7 +266,7 @@ html{width:2100px;overflow:hidden}body{width:2283px;zoom:.92}
 
 <script>
 // numbered markers on the exploded render (normalised coords from Blender projection)
-const P={1:[.462,.134],2:[.40,.31],3:[.50,.447],4:[.528,.70],5:[.478,.783],6:[.53,.79],7:[.455,.808],8:[.577,.876]};
+const P={1:[0.566,0.207],2:[0.672,0.392],3:[0.563,0.515],4:[0.891,0.603],5:[0.869,0.264],6:[0.261,0.345],7:[0.277,0.546],8:[0.550,0.840]};
 const box=document.getElementById('ana'), img=box.querySelector('img');
 function place(){box.querySelectorAll('.mk').forEach(m=>m.remove());const W=box.clientWidth,H=box.clientHeight,iw=2560,ih=1440,s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)*0.40;
 for(const k in P){const m=document.createElement('span');m.className='mk';m.textContent=String(k).padStart(2,'0');m.style.left=(ox+P[k][0]*iw*s)+'px';m.style.top=(oy+P[k][1]*ih*s)+'px';box.appendChild(m);}}
