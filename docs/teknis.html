@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Heliova — Dokumen Teknis untuk Semua</title>
+<link rel="stylesheet" href="../web/css/tokens.css">
+<style>
+@page{size:A4;margin:0}
+:root{--bg:#F3F7FD}
+html,body{background:#fff}
+.pg{width:210mm;height:297mm;padding:16mm 16mm 14mm;position:relative;overflow:hidden;background:var(--bg);page-break-after:always;break-after:page;display:flex;flex-direction:column;gap:5mm}
+.pg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(47,123,255,.09) 1px,transparent 1.2px);background-size:7mm 7mm;-webkit-mask-image:linear-gradient(160deg,#000,transparent 35%);pointer-events:none}
+.pg>*{position:relative}
+.hd{display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--muted);font-weight:600}
+.hd span:first-child{display:flex;align-items:center;gap:2mm;color:var(--ink);font-weight:800}
+.hd img{width:5mm}
+.ft{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted)}
+.chip{font-size:7.5pt;padding:1.2mm 3mm 1.2mm 2.2mm;align-self:flex-start}
+h1{font-size:30pt;line-height:1.02;letter-spacing:-.04em;font-weight:800}
+h2{font-size:21pt;line-height:1.05;letter-spacing:-.035em;font-weight:800}
+h2 .g,h1 .g{background:var(--grad-text);-webkit-background-clip:text;color:transparent}
+h3{font-size:12pt;letter-spacing:-.01em;font-weight:800}
+p,li,td{font-size:10pt;line-height:1.5;color:var(--ink-2)}
+b{color:var(--ink)}
+.lead{font-size:11.5pt;color:var(--ink-2);font-weight:500}
+.box{background:#fff;border-radius:5mm;padding:5mm 6mm;box-shadow:0 2px 3px rgba(13,26,51,.04),0 8px 22px rgba(30,80,200,.08);border:1px solid #fff}
+.img{border-radius:4mm;overflow:hidden;box-shadow:0 8px 24px rgba(47,123,255,.18)}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.ana{display:flex;gap:3mm;align-items:flex-start;padding:3.5mm 4mm;border-radius:4mm;background:#FFF7EC;border:1px solid #FFE2BD}
+.ana i{font-style:normal;font-size:15pt;line-height:1}
+.ana p{font-size:9.5pt}
+.step{display:grid;grid-template-columns:12mm 1fr;gap:4mm;align-items:start}
+.step .n{display:grid;place-items:center;width:12mm;height:12mm;border-radius:3.5mm;background:var(--grad);color:#fff;font:700 12pt var(--mono)}
+.step .n.s{background:var(--grad-sun)}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.kv div{background:#fff;border-radius:4mm;padding:3.5mm;box-shadow:var(--sh-1)}
+.kv b{display:block;font:600 17pt var(--mono);letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;color:transparent}
+.kv span{font-size:8pt;color:var(--muted);font-weight:700;line-height:1.3;display:block}
+table{width:100%;border-collapse:collapse}
+th{font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:2mm 2.5mm;border-bottom:1px solid var(--line-2)}
+td{padding:2mm 2.5mm;border-bottom:1px solid var(--line);vertical-align:top;font-size:9.3pt}
+td:first-child{font-weight:700;color:var(--ink)}
+.num{display:inline-grid;place-items:center;width:6mm;height:6mm;border-radius:2mm;background:var(--grad);color:#fff;font:700 8pt var(--mono);margin-right:2mm}
+.warn{background:#FFF1F1;border:1px solid #FFD3D6;border-radius:4mm;padding:4mm 5mm}
+.note{font-size:8pt;color:var(--muted)}
+.cad{background:#fff;border-radius:3mm;padding:2mm;box-shadow:var(--sh-1)}
+.cad img{width:100%;display:block}
+.cover{background:radial-gradient(ellipse at 70% 30%,rgba(47,123,255,.16),transparent 60%),var(--bg);justify-content:space-between}
+.cover .logo{display:flex;align-items:center;gap:3mm;font-weight:800;font-size:16pt}
+.cover .logo img{width:11mm}
+.eq{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.eq div{background:#fff;border-radius:4mm;padding:4mm;box-shadow:var(--sh-1);display:grid;gap:1mm}
+.eq i{font-style:normal;font-size:18pt}
+.eq b{font-size:13pt}
+.eq span{font-size:8.5pt;color:var(--ink-2);line-height:1.35}
+.gl dt{font-weight:800;color:var(--ink);font-size:9.5pt;margin-top:2.5mm}
+.gl dd{font-size:9.3pt;color:var(--ink-2)}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="pg cover">
+  <div class="logo"><img src="../web/assets/logo.svg" alt="">Heliova</div>
+  <div>
+    <span class="chip"><i></i>Dokumen teknis · versi mudah dipahami</span>
+    <h1 style="margin-top:5mm">Panduan Teknis<br><span class="g">Heliova Trough</span></h1>
+    <p class="lead" style="margin-top:4mm;max-width:150mm">Sistem energi surya terkonsentrasi <i>plug-and-play</i> berbasis AIoT, dijelaskan untuk semua orang — tanpa harus jadi insinyur.</p>
+  </div>
+  <div class="img" style="height:118mm"><img src="../web/assets/img/hero.jpg" alt=""></div>
+  <div class="g2" style="font-size:9pt">
+    <p><b>Tim:</b> [Nama tim & anggota]<br><b>Institusi:</b> [Sekolah / universitas]<br><b>Pembimbing:</b> [Nama pembimbing]</p>
+    <p style="text-align:right"><b>Versi:</b> Rev A · konsep, 2026<br><b>Situs & demo:</b> heliova-apps.web.app<br><b>Status:</b> desain & simulasi (belum uji lapangan)</p>
+  </div>
+</section>
+
+<!-- 2 IN ONE MINUTE -->
+<section class="pg">
+  <div class="hd"><span><img src="../web/assets/logo.svg" alt="">Heliova</span><span>1 · Heliova dalam satu menit</span></div>
+  <span class="chip"><i></i>01 · Gambaran singkat</span>
+  <h2>Cermin melengkung yang<br><span class="g">memanen sinar matahari.</span></h2>
+  <p class="lead">Heliova adalah deretan <b>cermin melengkung</b> (bentuk talang/parabola) yang memusatkan sinar matahari ke sebuah <b>pipa</b>. Pipa itu menghasilkan <b>listrik</b> sekaligus <b>panas</b>. Setiap modul bisa <b>disambung seperti mainan balok</b>, jadi bisa mulai dari satu modul lalu bertambah sampai cukup untuk satu desa.</p>
+  <div class="g2">
+    <div class="box"><h3>Masalah yang diselesaikan</h3><p style="margin-top:2mm">Indonesia menerima sinar matahari melimpah (±4,8 kWh per m² per hari), tetapi banyak desa dan pulau kecil masih bergantung pada genset diesel yang mahal dan berpolusi. Panel surya biasa hanya menghasilkan listrik dan membuang panas, sedangkan pembangkit surya terkonsentrasi (CSP) selama ini hanya dibangun dalam ukuran raksasa.</p></div>
+    <div class="box"><h3>Ide Heliova</h3><p style="margin-top:2mm">Mengecilkan teknologi CSP menjadi <b>modul kecil yang pintar</b>: mudah dipasang, bisa ditambah kapan saja, menghasilkan listrik <i>dan</i> panas, menyimpan energi, dan dipantau lewat aplikasi di HP.</p></div>
+  </div>
+  <h3>Angka penting per modul <span class="note">(perkiraan desain, belum diukur)</span></h3>
+  <div class="kv">
+    <div><b>3,36 m²</b><span>luas cermin<br>(2,4 m × 1,4 m)</span></div>
+    <div><b>~32×</b><span>sinar dipusatkan<br>ke satu garis</span></div>
+    <div><b>~500 W</b><span>listrik saat<br>matahari terik</span></div>
+    <div><b>~1,3 kW</b><span>panas siap pakai<br>80–110 °C</span></div>
+  </div>
+  <div class="img" style="height:72mm"><img src="../web/assets/img/array.jpg" alt="" style="object-position:50% 60%"></div>
+  <div class="ft"><span>Heliova · Dokumen teknis untuk umum</span><span>2</span></div>
+</section>
+
+<!-- 3 HOW IT WORKS -->
+<section class="pg">
+  <div class="hd"><span><img src="../web/assets/logo.svg" alt="">Heliova</span><span>2 · Cara kerja</span></div>
+  <span class="chip"><i></i>02 · Cara kerja</span>
+  <h2>Empat langkah,<br><span class="g">dari sinar jadi energi.</span></h2>
+  <div class="g2" style="align-items:start">
+    <div style="display:grid;gap:4mm">
+      <div class="step"><span class="n">1</span><div><h3>Mengikuti matahari</h3><p>Cermin pelan-pelan berputar mengikuti matahari dari timur ke barat, dibantu kamera langit dan komputer kecil.</p><div class="ana" style="margin-top:2mm"><i>🌻</i><p>Seperti <b>bunga matahari</b> yang selalu menghadap ke arah matahari.</p></div></div></div>
+      <div class="step"><span class="n s">2</span><div><h3>Memusatkan sinar</h3><p>Cermin berbentuk parabola memantulkan semua sinar ke satu garis: pipa receiver. Sinar menjadi ~32 kali lebih kuat.</p><div class="ana" style="margin-top:2mm"><i>🔍</i><p>Seperti <b>kaca pembesar</b> yang memusatkan cahaya — tapi memanjang seperti talang.</p></div></div></div>
+      <div class="step"><span class="n s">3</span><div><h3>Mengubah & menyimpan</h3><p>Di dalam pipa ada <b>sel surya kecil</b> (membuat listrik) dan <b>cairan pendingin</b> (membawa panas). Listrik masuk ke baterai, panas masuk ke tangki penyimpan panas.</p><div class="ana" style="margin-top:2mm"><i>🧃</i><p>Tangki panas bekerja seperti <b>termos raksasa</b> yang menyimpan panas untuk dipakai nanti.</p></div></div></div>
+      <div class="step"><span class="n">4</span><div><h3>Mengatur dengan pintar</h3><p>Komputer kecil (AI) di tiap baris memprakirakan awan, membagi energi antarmodul, dan memberi tahu kapan cermin perlu dibersihkan.</p></div></div>
+    </div>
+    <div style="display:grid;gap:4mm">
+      <div class="img" style="height:62mm"><img src="../web/assets/img/focus.jpg" alt=""></div>
+      <p class="note">Garis oranye adalah sinar matahari yang dipantulkan cermin dan bertemu di pipa receiver. Di akhir proses pipa menjadi panas.</p>
+      <div class="img" style="height:62mm"><img src="../web/assets/img/track.jpg" alt=""></div>
+      <p class="note">Dilihat dari ujung: bentuk lengkung parabola, dan semua modul berputar serempak mengikuti matahari.</p>
+    </div>
+  </div>
+  <div class="ft"><span>Heliova · Dokumen teknis untuk umum</span><span>3</span></div>
+</section>
+
+<!-- 4 PARTS -->
+<section class="pg">
+  <div class="hd"><span><img src="../web/assets/logo.svg" alt="">Heliova</span><span>3 · Bagian-bagian</span></div>
+  <span class="chip"><i></i>03 · Mengenal bagiannya</span>
+  <h2>Satu modul,<br><span class="g">delapan bagian utama.</span></h2>
+  <div class="img" style="height:90mm;background:#fff"><img src="../web/assets/img/cutex.webp" alt="" style="object-fit:contain"></div>
+  <table>
+    <tr><th>No</th><th>Bagian</th><th>Fungsinya, dalam bahasa sehari-hari</th></tr>
+    <tr><td><span class="num">1</span></td><td><b>Pipa receiver</b></td><td>"Sasaran tembak" sinar. Dibungkus tabung kaca hampa udara supaya panas tidak bocor, seperti termos.</td></tr>
+    <tr><td><span class="num">2</span></td><td><b>Cermin melengkung</b></td><td>8 lembar cermin yang memantulkan sinar ke pipa. Kalau satu rusak, cukup ganti satu lembar.</td></tr>
+    <tr><td><span class="num">3</span></td><td><b>Rusuk & pipa poros</b></td><td>Tulang rangka yang menjaga cermin tetap melengkung sempurna saat berputar.</td></tr>
+    <tr><td><span class="num">4</span></td><td><b>Penggerak (motor)</b></td><td>Memutar cermin pelan-pelan mengikuti matahari. Ketelitiannya sekitar sepersepuluh derajat.</td></tr>
+    <tr><td><span class="num">5</span></td><td><b>Penyambung cepat</b></td><td>Colokan di ujung modul: menyambung pipa cairan, listrik 48 V, dan kabel data sekaligus.</td></tr>
+    <tr><td><span class="num">6</span></td><td><b>Heliova Core</b></td><td>Kotak "otak": kamera langit, komputer AI, dan antena untuk mengirim data ke HP.</td></tr>
+    <tr><td><span class="num">7</span></td><td><b>Penyimpanan energi</b></td><td>Di dalam Core: baterai untuk listrik dan tangki khusus untuk panas.</td></tr>
+    <tr><td><span class="num">8</span></td><td><b>Rel & kaki</b></td><td>Landasan tempat modul digeser lalu dikunci — juga jalur kabel antarmodul.</td></tr>
+  </table>
+  <div class="ft"><span>Heliova · Dokumen teknis untuk umum</span><span>4</span></div>
+</section>
+
+<!-- 5 CORE -->
+<section class="pg">
+  <div class="hd"><span><img src="../web/assets/logo.svg" alt="">Heliova</span><span>4 · Isi kotak Heliova Core</span></div>
+  <span class="chip"><i></i>04 · Heliova Core</span>
+  <h2>Isi "kotak otak"<br><span class="g">di ujung setiap baris.</span></h2>
+  <div class="g2" style="grid-template-columns:.9fr 1.1fr;align-items:start">
+    <div class="cad"><img src="cad/03_core_crop.png" alt=""></div>
+    <table>
+      <tr><th>No</th><th>Komponen &amp; gunanya</th></tr>
+      <tr><td>1</td><td><b>Baterai LiFePO₄ ±5 kWh</b><br>menyimpan listrik — jenis baterai yang aman & awet</td></tr>
+      <tr><td>2</td><td><b>Tangki panas PCM ±10 kWh</b><br>"termos" berisi bahan yang meleleh saat menyimpan panas</td></tr>
+      <tr><td>3</td><td><b>BMS</b><br>penjaga baterai: mencegah terlalu penuh / terlalu kosong</td></tr>
+      <tr><td>4</td><td><b>MPPT / DC-DC</b><br>pengatur agar listrik dari pipa selalu maksimal & stabil 48 V</td></tr>
+      <tr><td>5</td><td><b>Inverter (opsional)</b><br>mengubah listrik baterai menjadi listrik rumah 220 V</td></tr>
+      <tr><td>6</td><td><b>Pompa + penukar panas</b><br>mengalirkan cairan dari pipa ke tangki panas</td></tr>
+      <tr><td>7</td><td><b>Pengendali motor + CAN</b><br>memerintah motor & mengenali modul baru yang disambung</td></tr>
+      <tr><td>8</td><td><b>Papan AI (ESP32-S3)</b><br>komputer kecil yang mengambil keputusan</td></tr>
+      <tr><td>9</td><td><b>Sekring & pemutus</b><br>pengaman bila terjadi korsleting atau petir</td></tr>
+      <tr><td>10–12</td><td><b>Layar, kamera langit, antena</b><br>menampilkan status, melihat awan, & mengirim data ke HP</td></tr>
+    </table>
+  </div>
+  <div class="ana"><i>💡</i><p><b>Kenapa disimpan dua macam energi?</b> Listrik dipakai untuk lampu, HP, dan kulkas; panas dipakai untuk mengeringkan kopi atau ikan, air panas, dan memasak. Menyimpan panas jauh lebih murah daripada menyimpan listrik, jadi energi matahari bisa dimanfaatkan hampir seluruhnya.</p></div>
+  <p class="note">Ukuran komponen masih rancangan dan akan disesuaikan setelah prototipe diuji.</p>
+  <div class="ft"><span>Heliova · Dokumen teknis untuk umum</span><span>5</span></div>
+</section>
+
+<!-- 6 INSTALL + MODULAR -->
+<section class="pg">
+  <div class="hd"><span><img src="../web/assets/logo.svg" alt="">Heliova</span><span>5 · Memasang & menambah modul</span></div>
+  <span class="chip"><i></i>05 · Plug-and-play</span>
+  <h2>Pasang semudah<br><span class="g">menyambung gerbong kereta.</span></h2>
+  <div class="img" style="height:70mm"><img src="../web/assets/img/plug.jpg" alt=""></div>
+  <div class="g2">
+    <div style="display:grid;gap:3mm">
+      <div class="step"><span class="n">1</span><div><p><b>Siapkan rel</b> di tanah datar atau atap datar.</p></div></div>
+      <div class="step"><span class="n">2</span><div><p><b>Letakkan Heliova Core</b> di ujung rel.</p></div></div>
+      <div class="step"><span class="n">3</span><div><p><b>Geser modul</b> ke rel sampai penyambung cepat berbunyi "klik".</p></div></div>
+      <div class="step"><span class="n">4</span><div><p><b>Scan QR</b> di Core dengan aplikasi Heliova.</p></div></div>
+      <div class="step"><span class="n">5</span><div><p><b>Selesai</b> — modul dikenali otomatis dan mulai mengikuti matahari dalam &lt;3 detik.</p></div></div>
+    </div>
+    <div class="box">
+      <h3>Bisa bertambah sesuai kebutuhan</h3>
+      <table style="margin-top:2mm">
+        <tr><th>Jumlah modul</th><th>Listrik / hari*</th><th>Kira-kira cukup untuk</th></tr>
+        <tr><td>1</td><td>2,4 kWh</td><td>±2 rumah desa hemat</td></tr>
+        <tr><td>8 (1 baris)</td><td>19 kWh</td><td>±16 rumah atau 1 puskesmas kecil</td></tr>
+        <tr><td>16</td><td>38 kWh</td><td>±32 rumah</td></tr>
+        <tr><td>48</td><td>115 kWh</td><td>±1 desa pulau kecil</td></tr>
+      </table>
+      <p class="note" style="margin-top:2mm">*Perkiraan: 500 W × 4,8 jam matahari efektif. Asumsi 1 rumah desa hemat ≈ 1,2 kWh/hari.</p>
+    </div>
+  </div>
+  <div class="ft"><span>Heliova · Dokumen teknis untuk umum</span><span>6</span></div>
+</section>
+
+<!-- 7 ENERGY IN EVERYDAY TERMS -->
+<section class="pg">
+  <div class="hd"><span><img src="../web/assets/logo.svg" alt="">Heliova</span><span>6 · Energi dalam bahasa sehari-hari</span></div>
+  <span class="chip"><i></i>06 · Berapa energinya?</span>
+  <h2>Satu modul, satu hari cerah,<br><span class="g">bisa untuk apa saja?</span></h2>
+  <p class="lead">Perkiraan untuk <b>1 modul</b> pada hari cerah: <b>±2,4 kWh listrik</b> dan <b>±6,2 kWh panas</b>. Contohnya setara dengan:</p>
+  <div class="eq">
+    <div><i>💡</i><b>240 jam</b><span>menyalakan satu lampu LED 10 W</span></div>
+    <div><i>📱</i><b>±160 kali</b><span>mengisi baterai HP (±15 Wh per isi)</span></div>
+    <div><i>🧊</i><b>24 jam</b><span>menyalakan freezer ikan 100 W</span></div>
+    <div><i>🚿</i><b>±100 liter</b><span>air dipanaskan dari 30 °C ke 80 °C (dari energi panasnya)</span></div>
+  </div>
+  <div class="box">
+    <h3>Cara menghitungnya (sederhana)</h3>
+    <p style="margin-top:2mm"><b>Listrik:</b> 500 W × 4,8 jam ≈ 2.400 Wh = 2,4 kWh.<br>
+    <b>Panas:</b> 1,3 kW × 4,8 jam ≈ 6,2 kWh. Memanaskan 100 L air sebesar 50 °C butuh 100 kg × 4,19 kJ/kg·°C × 50 °C ≈ 21 MJ ≈ 5,8 kWh.<br>
+    <b>Konsentrasi:</b> lebar cermin 1.400 mm ÷ diameter pipa 42 mm ≈ 33 kali.</p>
+  </div>
+  <div class="warn">
+    <h3>Catatan jujur tentang angka</h3>
+    <p style="margin-top:1.5mm">Semua angka di atas adalah <b>perkiraan desain</b> dari perhitungan, <b>belum hasil pengukuran prototipe</b>. Pemusat sinar seperti Heliova membutuhkan <b>sinar matahari langsung</b>; saat berawan, hasilnya turun jauh. Angka 4,8 jam adalah rata-rata sinar total di Indonesia — sinar langsung bisa lebih rendah, jadi hasil nyata mungkin lebih kecil. Angka akan diperbarui setelah uji lapangan.</p>
+  </div>
+  <div class="ft"><span>Heliova · Dokumen teknis untuk umum</span><span>7</span></div>
+</section>
+
+<!-- 8 AIoT + SAFETY -->
+<section class="pg">
+  <div class="hd"><span><img src="../web/assets/logo.svg" alt="">Heliova</span><span>7 · Aplikasi, perawatan & keselamatan</span></div>
+  <span class="chip"><i></i>07 · Pintar & aman</span>
+  <h2>Dipantau dari HP,<br><span class="g">aman untuk warga.</span></h2>
+  <div class="img" style="height:68mm"><img src="../print/app_overview_id.png" alt="" style="object-position:0 0"></div>
+  <div class="g3">
+    <div class="box"><h3>Yang dilakukan AI</h3><p style="margin-top:1.5mm">• Mengarahkan cermin ke matahari<br>• Memprakirakan awan 10 menit ke depan<br>• Membagi energi antarmodul<br>• Memberi tahu cermin yang kotor</p></div>
+    <div class="box"><h3>Perawatan rutin</h3><p style="margin-top:1.5mm">• Lap cermin dengan air bersih (±2 minggu sekali atau saat aplikasi memberi tanda)<br>• Cek rel & baut tiap bulan<br>• Pembaruan software otomatis</p></div>
+    <div class="box"><h3>Keselamatan</h3><p style="margin-top:1.5mm">• <b>Jangan menatap</b> garis fokus cermin<br>• Saat angin kencang, cermin otomatis menghadap ke bawah<br>• Matikan lewat aplikasi atau tombol darurat sebelum perawatan</p></div>
+  </div>
+  <div class="warn"><p><b>⚠ Penting:</b> pipa receiver bisa mencapai ±100 °C. Jangan menyentuh pipa dan tangki panas saat sistem bekerja. Anak-anak sebaiknya tidak bermain di area modul.</p></div>
+  <div class="ft"><span>Heliova · Dokumen teknis untuk umum</span><span>8</span></div>
+</section>
+
+<!-- 9 CAD 1-2 -->
+<section class="pg">
+  <div class="hd"><span><img src="../web/assets/logo.svg" alt="">Heliova</span><span>8 · Gambar teknik (LibreCAD)</span></div>
+  <span class="chip"><i></i>08 · Gambar teknik</span>
+  <h2>Gambar teknik & <span class="g">cara membacanya.</span></h2>
+  <div class="ana"><i>📐</i><p><b>Cara membaca:</b> angka biru adalah ukuran dalam milimeter (1.000 mm = 1 meter). "Tampak depan" = dilihat dari depan, "tampak samping" = dilihat dari ujung, "tampak atas" = dilihat dari langit. Kotak di kanan bawah berisi judul, skala, dan nomor lembar.</p></div>
+  <div class="cad" style="height:88mm"><img src="cad/01_general_arrangement.png" alt="" style="height:100%;object-fit:contain;margin:0 auto"></div>
+  <p class="note"><b>Lembar 1 — Susunan umum.</b> Panjang cermin 2.400 mm, lebar 1.400 mm, pipa receiver setinggi 1.250 mm dari tanah, dan Core berukuran 620 × 860 × 920 mm.</p>
+  <div class="cad" style="height:88mm"><img src="cad/02_parabola_optics.png" alt="" style="height:100%;object-fit:contain;margin:0 auto"></div>
+  <p class="note"><b>Lembar 2 — Bentuk parabola.</b> Setiap sinar sejajar (garis oranye) dipantulkan tepat ke titik fokus F, 350 mm di atas dasar cermin. Tabel memberi titik-titik lengkungan untuk membuat cetakan cermin.</p>
+  <div class="ft"><span>Heliova · Dokumen teknis untuk umum</span><span>9</span></div>
+</section>
+
+<!-- 10 CAD 3-4 + glossary -->
+<section class="pg">
+  <div class="hd"><span><img src="../web/assets/logo.svg" alt="">Heliova</span><span>9 · Gambar teknik & istilah</span></div>
+  <div class="cad"><img src="cad/04_array_system.png" alt=""></div>
+  <p class="note"><b>Lembar 4 — Susunan array & aliran energi.</b> Contoh 3 baris × 8 modul (jarak antarmodul 2.760 mm, antarbaris 3.000 mm). Diagram menunjukkan jalan energi: sinar → cermin → receiver → listrik (baterai, beban) dan panas (tangki, pengering). Lembar 3 (isi Core) ada di halaman 5.</p>
+  <div class="g2" style="align-items:start">
+    <dl class="gl box">
+      <h3>Kamus istilah</h3>
+      <dt>Parabolic trough</dt><dd>Cermin berbentuk talang yang lengkungnya parabola.</dd>
+      <dt>Receiver</dt><dd>Pipa sasaran tempat sinar dipusatkan.</dd>
+      <dt>CPV-T</dt><dd>Gabungan sel surya terkonsentrasi (listrik) dan penangkap panas.</dd>
+      <dt>PCM</dt><dd>Bahan yang menyimpan panas saat meleleh, melepasnya saat membeku.</dd>
+    </dl>
+    <dl class="gl box">
+      <dt style="margin-top:0">AIoT</dt><dd>Kecerdasan buatan (AI) + perangkat yang terhubung internet (IoT).</dd>
+      <dt>Plug-and-play</dt><dd>Tinggal sambung, langsung bekerja tanpa diatur manual.</dd>
+      <dt>kWh</dt><dd>Satuan energi listrik — yang tertera di meteran PLN.</dd>
+      <dt>Tracking satu sumbu</dt><dd>Cermin berputar pada satu poros untuk mengikuti matahari.</dd>
+      <dt>LiFePO₄</dt><dd>Jenis baterai lithium yang aman dan awet.</dd>
+    </dl>
+  </div>
+  <p class="note">Semua gambar teknik lengkap (A3, PDF & DXF) tersedia di folder <b>docs/cad</b>. Dimensi adalah desain konsep, belum untuk fabrikasi.</p>
+  <div class="ft"><span>Heliova · Dokumen teknis untuk umum</span><span>10</span></div>
+</section>
+</body></html>
