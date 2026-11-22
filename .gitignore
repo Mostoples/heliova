@@ -10,3 +10,6 @@ __pycache__/
 .firebase/
 firebase-debug.log
 .env*
+node_modules/
+docs/deck/qa/
+docs/deck/package*.json

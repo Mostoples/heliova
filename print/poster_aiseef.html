@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Heliova Poster A2</title>
+<link rel="stylesheet" href="../web/css/tokens.css">
+<style>
+:root{--bg:#F3F7FD}
+html,body{width:2100px;background:var(--bg)}
+body{padding:80px 84px 70px;position:relative;overflow:hidden}
+body::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(47,123,255,.12) 1.4px,transparent 1.6px);background-size:36px 36px;-webkit-mask-image:linear-gradient(#000,transparent 18%,transparent 80%,#000);z-index:0}
+body>*{position:relative;z-index:1}
+.aura{position:absolute;border-radius:50%;filter:blur(80px);z-index:0}
+h2{font-size:52px;letter-spacing:-.04em;line-height:1.02;margin:12px 0 0;font-weight:800}
+h2 .soft{color:#9AA7BF}
+.num{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--grad);color:#fff;font:600 26px var(--mono);box-shadow:0 12px 26px rgba(47,123,255,.35);margin-right:18px;vertical-align:middle}
+.sh{display:flex;align-items:center;margin-bottom:22px}
+.sh .t{display:grid}
+.sh .k{font-size:18px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--deep)}
+.sh h3{font-size:44px;letter-spacing:-.035em;line-height:1.05;font-weight:800}
+.box{background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(255,255,255,.72));border:1.5px solid #fff;border-radius:34px;box-shadow:0 2px 6px rgba(13,26,51,.04),0 28px 70px rgba(30,80,200,.12);padding:34px 36px}
+.img{border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(47,123,255,.20),0 0 0 1.5px #fff inset;position:relative}
+.img img{width:100%;height:100%;object-fit:cover}
+p,li{font-size:24px;color:var(--ink-2);line-height:1.45;font-weight:500}
+b{color:var(--ink)}
+.row{display:grid;gap:30px;margin-top:30px}
+
+/* header */
+.head{display:grid;grid-template-columns:1fr 330px;gap:40px;align-items:center}
+.brand{display:flex;align-items:center;gap:26px}
+.brand img{width:132px;filter:drop-shadow(0 18px 30px rgba(47,123,255,.4))}
+.brand h1{font-size:170px;line-height:.9;letter-spacing:-.06em;font-weight:800}
+.full-t{font-size:40px;line-height:1.18;letter-spacing:-.025em;font-weight:700;margin-top:28px;max-width:1500px}
+.full-t span{background:var(--grad-text);-webkit-background-clip:text;color:transparent}
+.meta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;background:#fff;border:1.5px solid rgba(47,123,255,.18);font-size:21px;font-weight:700;color:var(--deep);box-shadow:0 8px 20px rgba(47,123,255,.10)}
+.pill.ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qr{text-align:center}
+.qr .q{background:#fff;padding:26px;border-radius:30px;box-shadow:0 26px 60px rgba(30,80,200,.16)}
+.qr span{display:block;font:600 20px var(--mono);color:var(--muted);margin-top:14px}
+
+/* problem */
+.prob{grid-template-columns:repeat(3,1fr)}
+.stat .n{font:600 76px var(--mono);letter-spacing:-.06em;line-height:1;background:var(--grad);-webkit-background-clip:text;color:transparent}
+.stat .n small{font-size:.32em;letter-spacing:0;-webkit-text-fill-color:var(--muted)}
+.stat h4{font-size:28px;letter-spacing:-.02em;margin:16px 0 6px}
+.stat p{font-size:22px}
+
+/* solution */
+.sol{grid-template-columns:780px 1fr}
+.nov{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.nov div{padding:24px;border-radius:24px;background:var(--bg);display:grid;gap:6px}
+.nov b{font-size:26px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.nov b i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;font-size:20px}
+.nov span{font-size:21px;color:var(--ink-2);line-height:1.4}
+.lead{font-size:27px;color:var(--ink-2);font-weight:500;line-height:1.45}
+
+/* anatomy + how */
+.two{grid-template-columns:1.12fr 1fr}
+.ana{position:relative;aspect-ratio:16/10.4}
+.ana img{object-position:50% 45%}
+.mk{position:absolute;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--grad);color:#fff;font:600 19px var(--mono);box-shadow:0 0 0 7px rgba(255,255,255,.85),0 10px 24px rgba(47,123,255,.45)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:22px}
+.legend div{display:flex;gap:12px;align-items:flex-start;font-size:20px;color:var(--ink-2);line-height:1.3}
+.legend i{flex:none;font:600 15px var(--mono);font-style:normal;color:#fff;background:var(--grad);border-radius:8px;padding:3px 8px;margin-top:2px}
+.legend b{display:block;font-size:21px}
+.steps{display:grid;gap:14px;margin-top:22px}
+.step{display:grid;grid-template-columns:70px 1fr;gap:18px;align-items:start}
+.step .sn{display:grid;place-items:center;width:70px;height:70px;border-radius:22px;background:#fff;border:1.5px solid var(--line);font:600 24px var(--mono);color:var(--deep);box-shadow:var(--sh-1)}
+.step:nth-child(2) .sn,.step:nth-child(3) .sn{background:var(--grad-sun);color:#fff;border:0}
+.step h4{font-size:28px;letter-spacing:-.02em}
+.step p{font-size:21px}
+.how-img{aspect-ratio:16/8.6;margin-top:6px}
+
+/* modular + aiot */
+.mod-tbl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.mod-tbl div{padding:18px;border-radius:20px;background:var(--bg);text-align:center}
+.mod-tbl b{display:block;font:600 44px var(--mono);letter-spacing:-.05em;color:var(--deep)}
+.mod-tbl span{font-size:18px;color:var(--muted);font-weight:700;display:block;line-height:1.3}
+.app-wrap{position:relative;margin-top:20px}
+.app-wrap .desk{border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(30,70,180,.22),0 0 0 1.5px rgba(13,26,51,.06);width:86%}
+.app-wrap .mob{position:absolute;right:0;bottom:-20px;width:23%;border-radius:30px;overflow:hidden;border:7px solid #0D1A33;box-shadow:0 30px 60px rgba(13,26,51,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.chips span{padding:10px 16px;border-radius:999px;background:var(--ice);color:var(--deep);font-size:19px;font-weight:700}
+
+/* bottom */
+.three{grid-template-columns:1fr 1fr 1.25fr}
+.spec{display:grid;gap:8px}
+.spec div{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:14px;background:var(--bg);font-size:19px}
+.spec dt{color:var(--muted);font-weight:700}
+.spec dd{font:600 19px var(--mono);color:var(--ink);text-align:right}
+.sdg{display:flex;gap:12px;margin:18px 0}
+.sdg i{display:grid;place-items:center;width:78px;height:78px;border-radius:18px;background:var(--c);color:#fff;font:800 32px var(--font);font-style:normal}
+.cmp{width:100%;border-collapse:collapse;margin-top:12px}
+.cmp th,.cmp td{padding:12px 12px;font-size:18.5px;text-align:left;border-bottom:1.5px solid var(--line)}
+.cmp th{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cmp td:first-child{font-weight:800;color:var(--ink)}
+.cmp td{color:var(--ink-2)}
+.cmp .hl{background:rgba(47,123,255,.07);color:var(--deep);font-weight:800}
+.foot{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;margin-top:30px;padding:30px 36px;border-radius:34px;background:var(--ink);color:#fff}
+.foot h3{font-size:42px;letter-spacing:-.035em;line-height:1.1}
+.foot h3 span{background:linear-gradient(100deg,#8CC6FF,#FFC163);-webkit-background-clip:text;color:transparent}
+.foot p{color:rgba(255,255,255,.7);font-size:20px;margin-top:8px}
+.foot .refs{font:500 15px var(--mono);color:rgba(255,255,255,.5);text-align:right;line-height:1.6}
+.fine{font-size:16px;color:var(--muted);margin-top:12px}
+.c3{grid-template-columns:1fr 1fr 1fr}
+.col{display:flex;flex-direction:column}
+.c3 .nov{grid-template-columns:1fr;margin-top:0;gap:14px}
+.c3 .nov div{padding:20px 22px}
+.c3 .lead{font-size:23px}
+.c3 .ana{aspect-ratio:1/1.02}
+.c3 .legend{grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:18px}
+.c3 .legend div{font-size:17px}.c3 .legend b{font-size:18px}
+.c3 .steps{gap:10px;margin-top:18px}
+.c3 .step{grid-template-columns:56px 1fr;gap:14px}.c3 .step .sn{width:56px;height:56px;border-radius:18px;font-size:20px}
+.c3 .step h4{font-size:23px}.c3 .step p{font-size:18.5px;line-height:1.35}
+.c3 .mod-tbl{grid-template-columns:1fr 1fr;gap:10px}
+.c3 .mod-tbl b{font-size:40px}
+.c3 .app-wrap{margin-top:8px}.c3 .app-wrap .desk{width:88%}.c3 .chips{margin-top:46px}
+.c3 .chips span{font-size:17px;padding:8px 14px}
+.sh h3{font-size:38px}
+.stat .n{font-size:64px}.stat h4{font-size:25px;margin:12px 0 4px}.stat p{font-size:19.5px}
+.prob .box{padding:26px 30px}
+.box{padding:30px 32px}
+.three p{font-size:21px}
+body{padding:64px 84px 56px}
+.row{gap:24px;margin-top:22px}
+.brand h1{font-size:150px}.brand img{width:116px}
+.full-t{font-size:35px;margin-top:20px}
+.meta{margin-top:20px}
+.c3 .ana{aspect-ratio:16/9}
+.c3 .img[style*="1/1.02"]{aspect-ratio:1/.84!important}
+.c3 .nov div{padding:16px 20px}.nov b{font-size:23px}.nov span{font-size:19px}
+.c3 .lead{font-size:21.5px}
+.c3 .step p{font-size:17.5px}.c3 .steps{gap:6px;margin-top:14px}
+.c3 .img[style*="16/9"]{aspect-ratio:16/8!important}
+.c3 .img[style*="16/10"]{aspect-ratio:16/9!important}
+.spec{gap:6px}.spec div{padding:8px 14px;font-size:17.5px}.spec dd{font-size:17.5px}
+.cmp th,.cmp td{padding:9px 10px;font-size:17px}
+.sdg i{width:66px;height:66px;font-size:28px}.sdg{margin:12px 0}
+.three p{font-size:19.5px}
+.foot{padding:24px 32px;margin-top:22px}.foot h3{font-size:36px}.foot p{font-size:17px}
+.stat .n{font-size:58px}.prob .box{padding:22px 28px}
+html{width:2100px;overflow:hidden}body{width:2283px;zoom:.92}
+</style></head>
+<body>
+<div class="aura" style="width:1100px;height:900px;right:-300px;top:-200px;background:rgba(47,123,255,.20)"></div>
+<div class="aura" style="width:800px;height:700px;left:-300px;top:1200px;background:rgba(255,154,31,.10)"></div>
+
+<header class="head">
+  <div>
+    <div class="brand"><img src="../web/assets/logo.svg" alt=""><h1>Heliova</h1></div>
+    <div class="full-t">An <span>AIoT-Enabled Plug-and-Play</span> Concentrated Solar Power System with <span>Modular Scalability</span> for Smart and Affordable Renewable Energy</div>
+    <div class="meta"><span class="pill ink">AISEEF</span><span class="pill">Renewable Energy · AIoT</span><span class="pill">Team Heliova · [Team members / School]</span></div>
+  </div>
+  <div class="qr"><div class="q"><img src="qr.svg" alt="QR"></div><span>heliova-apps.web.app</span><span style="margin-top:4px;font-size:17px">Live demo · film · digital twin</span></div>
+</header>
+
+<!-- 1 problem -->
+<section class="row" style="margin-top:34px">
+  <div class="sh"><span class="num">1</span><div class="t"><span class="k">Background</span><h3>The sun is abundant. <span style="color:#9AA7BF">Harvesting it isn't.</span></h3></div></div>
+</section>
+<section class="row prob" style="margin-top:0">
+  <div class="box stat"><div class="n">4.8<small> kWh/m²·day</small></div><h4>Sunlight left on the table</h4><p>Average daily solar irradiation across Indonesia — mostly untapped outside cities.</p></div>
+  <div class="box stat"><div class="n">17,000<small>+ islands</small></div><h4>Grids can't reach everyone</h4><p>Remote islands rely on costly, polluting diesel generators shipped across the sea.</p></div>
+  <div class="box stat"><div class="n">&gt;50<small> MW</small></div><h4>CSP only exists at mega-scale</h4><p>Concentrated solar is efficient and stores heat, but is built as giant plants. Flat PV wastes most sunlight as heat.</p></div>
+</section>
+
+<!-- 2 solution, 3 novelty, 4 anatomy -->
+<section class="row c3">
+  <div class="box col">
+    <div class="sh"><span class="num">2</span><div class="t"><span class="k">Solution</span><h3>A power plant in a trough.</h3></div></div>
+    <div class="img" style="aspect-ratio:1/1.02"><img src="v2_portrait.jpg" alt="" style="object-position:50% 45%"></div>
+    <p class="lead" style="margin-top:20px">Heliova shrinks concentrated solar power into smart <b>parabolic-trough modules</b> that <b>track the sun</b>, <b>focus light ~32×</b> on a receiver line, co-generate <b>electricity + heat</b> and <b>couple</b> end-to-end.</p>
+  </div>
+  <div class="box col">
+    <div class="sh"><span class="num">3</span><div class="t"><span class="k">Novelty</span><h3>What makes it new</h3></div></div>
+    <div class="nov">
+      <div><b><i>⇄</i>Plug-and-play CSP</b><span>Trough modules slide onto rails; quick couplers join fluid, 48 V DC and CAN data; auto-discovery &lt; 3 s.</span></div>
+      <div><b><i>⚡</i>Module-scale co-generation</b><span>CPV-T receiver tube delivers electricity <i>and</i> 80–110 °C heat, stored in the Heliova Core (LiFePO₄ + PCM).</span></div>
+      <div><b><i>◎</i>Edge-AI tracking</b><span>Single-axis drive; sky-camera vision + SPA ephemeris close the loop to ±0.1° and nowcast clouds 10 min ahead.</span></div>
+      <div><b><i>↗</i>Linear scalability</b><span>1 → 8 → 48 modules, tracking in sync — communities buy capacity one module at a time.</span></div>
+    </div>
+  </div>
+  <div class="box col">
+    <div class="sh"><span class="num">4</span><div class="t"><span class="k">Anatomy · digital twin</span><h3>Engineered to couple.</h3></div></div>
+    <div class="img ana" id="ana"><img src="v2_explode.jpg" alt=""></div>
+    <div class="legend">
+      <div><i>01</i><span><b>CPV-T receiver tube</b>evacuated glass</span></div>
+      <div><i>02</i><span><b>Curved mirrors</b>8 panels, f 0.35 m</span></div>
+      <div><i>03</i><span><b>Ribs + torque tube</b>rigid truss</span></div>
+      <div><i>04</i><span><b>Single-axis drive</b>±0.1° closed loop</span></div>
+      <div><i>05</i><span><b>Quick couplers</b>fluid · DC · CAN</span></div>
+      <div><i>06</i><span><b>Heliova Core</b>sky cam + edge AI</span></div>
+      <div><i>07</i><span><b>Core storage</b>5 kWh + 10 kWh<sub>th</sub></span></div>
+      <div><i>08</i><span><b>Plug rails</b>row bus</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 how, 6 modular, 7 aiot -->
+<section class="row c3">
+  <div class="box col">
+    <div class="sh"><span class="num">5</span><div class="t"><span class="k">How it works</span><h3>From photon to power.</h3></div></div>
+    <div class="img" style="aspect-ratio:16/9"><img src="v2_tube.jpg" alt=""></div>
+    <div class="steps">
+      <div class="step"><span class="sn">01</span><div><h4>Track</h4><p>Sky camera + solar-position model steer the single-axis drive.</p></div></div>
+      <div class="step"><span class="sn">02</span><div><h4>Concentrate</h4><p>Curved mirrors focus parallel rays onto a 42 mm receiver line (~32×).</p></div></div>
+      <div class="step"><span class="sn">03</span><div><h4>Convert &amp; store</h4><p>CPV-T makes DC power; coolant charges the Core’s PCM tank.</p></div></div>
+      <div class="step"><span class="sn">04</span><div><h4>Optimise</h4><p>Modules share energy on the row bus; AI forecasts clouds.</p></div></div>
+    </div>
+  </div>
+  <div class="box col">
+    <div class="sh"><span class="num">6</span><div class="t"><span class="k">Modular scalability</span><h3>Grow to a village.</h3></div></div>
+    <div class="img" style="aspect-ratio:16/10"><img src="v2_plug.jpg" alt="" style="object-position:50% 55%"></div>
+    <div class="mod-tbl">
+      <div><b>1</b><span>module · 2.4 kWh/d</span></div>
+      <div><b>8</b><span>modules · 19 kWh/d</span></div>
+      <div><b>16</b><span>modules · 38 kWh/d</span></div>
+      <div><b>48</b><span>modules · 115 kWh/d</span></div>
+    </div>
+    <p class="fine">Electric yield at 4.8 peak-sun-hours, 500 W<sub>e</sub> target per module; heat ≈ 2.6× electric.</p>
+  </div>
+  <div class="box col">
+    <div class="sh"><span class="num">7</span><div class="t"><span class="k">AIoT platform</span><h3>A fleet in your pocket.</h3></div></div>
+    <div class="app-wrap"><div class="desk"><img src="app_overview_en.png" alt=""></div><div class="mob"><img src="app_mobile.png" alt=""></div></div>
+    <div class="chips"><span>Live digital twin</span><span>Cloud nowcasting</span><span>Predictive care</span><span>Plug-and-play log</span><span>Helio AI assistant</span></div>
+  </div>
+</section>
+
+<!-- 8 specs, 9 impact, 10 comparison -->
+<section class="row three">
+  <div class="box">
+    <div class="sh"><span class="num">8</span><div class="t"><span class="k">Specifications</span><h3>Module at a glance</h3></div></div>
+    <dl class="spec">
+      <div><dt>Aperture</dt><dd>2.4 × 1.4 m · 3.36 m²</dd></div>
+      <div><dt>Concentration</dt><dd>~32× line focus</dd></div>
+      <div><dt>Electrical*</dt><dd>500 W<sub>e</sub></dd></div>
+      <div><dt>Thermal*</dt><dd>1.3 kW<sub>th</sub> · 80–110 °C</dd></div>
+      <div><dt>Tracking</dt><dd>single-axis · ±0.1°</dd></div>
+      <div><dt>Storage (Core)</dt><dd>5 kWh + 10 kWh<sub>th</sub></dd></div>
+      <div><dt>Target cost</dt><dd>≈ Rp 9 jt / module</dd></div>
+    </dl>
+  </div>
+  <div class="box">
+    <div class="sh"><span class="num">9</span><div class="t"><span class="k">Impact</span><h3>Built for the places the grid forgot.</h3></div></div>
+    <p>Village micro-grids · cold-chain for fishers · crop &amp; coffee drying with stored heat · power for clinics and schools.</p>
+    <div class="sdg"><i style="--c:#FCC30B">7</i><i style="--c:#FD6925">9</i><i style="--c:#FD9D24">11</i><i style="--c:#3F7E44">13</i></div>
+    <p><b>≈ 1.2 t CO₂</b> avoided per module per year vs diesel + firewood (estimate).</p>
+  </div>
+  <div class="box">
+    <div class="sh"><span class="num">10</span><div class="t"><span class="k">Comparison</span><h3>Why Heliova</h3></div></div>
+    <table class="cmp">
+      <tr><th></th><th>Flat PV</th><th>Utility CSP</th><th class="hl">Heliova</th></tr>
+      <tr><td>Scale</td><td>W – MW</td><td>&gt; 50 MW</td><td class="hl">500 W → MW</td></tr>
+      <tr><td>Output</td><td>Electricity</td><td>Electricity</td><td class="hl">Power + heat</td></tr>
+      <tr><td>Storage</td><td>Add-on</td><td>Molten salt</td><td class="hl">Built-in + PCM</td></tr>
+      <tr><td>Install</td><td>Wiring</td><td>Years</td><td class="hl">Couple-in</td></tr>
+      <tr><td>Intelligence</td><td>Logs</td><td>SCADA</td><td class="hl">Edge AI / row</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">
+  <div><h3><span class="num" style="background:#fff;color:var(--deep)">11</span>Every rooftop a power plant. <span>Every village a grid.</span></h3>
+  <p>*Prototype design targets from optical/thermal simulation; field validation in progress. Renders generated from the parametric CAD model (Blender).</p></div>
+  <div class="refs">Refs: ESDM Indonesia solar atlas · IRENA CSP 2024<br>NREL SPA algorithm · UN SDGs<br>© 2026 Team Heliova</div>
+</footer>
+
+<script>
+// numbered markers on the exploded render (normalised coords from Blender projection)
+const P={1:[0.566,0.207],2:[0.672,0.392],3:[0.563,0.515],4:[0.891,0.603],5:[0.869,0.264],6:[0.261,0.345],7:[0.277,0.546],8:[0.550,0.840]};
+const box=document.getElementById('ana'), img=box.querySelector('img');
+function place(){box.querySelectorAll('.mk').forEach(m=>m.remove());const W=box.clientWidth,H=box.clientHeight,iw=2560,ih=1440,s=Math.max(W/iw,H/ih),ox=(W-iw*s)/2,oy=(H-ih*s)*0.40;
+for(const k in P){const m=document.createElement('span');m.className='mk';m.textContent=String(k).padStart(2,'0');m.style.left=(ox+P[k][0]*iw*s)+'px';m.style.top=(oy+P[k][1]*ih*s)+'px';box.appendChild(m);}}
+img.complete?place():img.onload=place;
+</script>
+</body></html>
