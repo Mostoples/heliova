@@ -25,7 +25,7 @@ python video/build_film.py en all               # film + reel EN (butuh server)
 python video/build_film.py id all               # versi ID
 python print/shot_app.py                        # screenshot app untuk cetak
 python print/render_print.py                    # poster + brosur
-firebase deploy --only hosting                  # deploy (project: heliova-id)
+firebase deploy --only hosting                  # deploy (project: heliova-apps)
 ```
 
 

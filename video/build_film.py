@@ -43,7 +43,7 @@ T = {
         'array': ('07 · Modular scalability', 'From one rooftop', 'to a village grid.', '1 → 7 → 19 → 37 pods, tracking in sync.'),
         'outro_t1': 'Bend sunlight.', 'outro_t2': 'Plug in the future.', 'outro_s': 'I2ASPO 2026 · Team Heliova',
         'reel_hook': ('Diesel still lights', 'thousands of islands.'),
-        'reel_cta': ('Try the live demo', 'heliova-id.web.app'),
+        'reel_cta': ('Try the live demo', 'heliova-apps.web.app'),
     },
     'id': {
         'intro_t': 'Heliova', 'intro_s': 'Sistem energi surya terkonsentrasi plug-and-play berbasis AIoT',
@@ -56,7 +56,7 @@ T = {
         'array': ('07 · Skalabilitas modular', 'Dari satu atap', 'hingga jaringan desa.', '1 → 7 → 19 → 37 pod, melacak serempak.'),
         'outro_t1': 'Pusatkan sinar surya.', 'outro_t2': 'Sambungkan masa depan.', 'outro_s': 'I2ASPO 2026 · Tim Heliova',
         'reel_hook': ('Diesel masih menerangi', 'ribuan pulau.'),
-        'reel_cta': ('Coba demo langsung', 'heliova-id.web.app'),
+        'reel_cta': ('Coba demo langsung', 'heliova-apps.web.app'),
     }
 }[LANG]
 
@@ -103,7 +103,7 @@ def full_html(kind, w=1920, h=1080):
     if kind == 'intro':
         body = f"""<div class="full"><div class="grid"></div><div><img class="mark" src="{LOGO}"><h2>{T['intro_t']}</h2><p>{T['intro_s']}</p><div class="k">I2ASPO 2026</div></div></div>"""
     else:
-        body = f"""<div class="full"><div class="grid"></div><div><img class="mark" src="{LOGO}"><h3>{T['outro_t1'][:-1]}<span style="margin-left:-.13em">.</span><br><span class="g">{T['outro_t2'][:-1]}<span style="margin-left:-.13em">.</span></span></h3><p>{T['outro_s']}</p><div class="k">heliova-id.web.app</div></div></div>"""
+        body = f"""<div class="full"><div class="grid"></div><div><img class="mark" src="{LOGO}"><h3>{T['outro_t1'][:-1]}<span style="margin-left:-.13em">.</span><br><span class="g">{T['outro_t2'][:-1]}<span style="margin-left:-.13em">.</span></span></h3><p>{T['outro_s']}</p><div class="k">heliova-apps.web.app</div></div></div>"""
     return f"<html><head><style>{CSS.replace("__W__", str(w)).replace("__H__", str(h))}</style></head><body>{body}</body></html>"
 
 

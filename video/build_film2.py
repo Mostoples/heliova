@@ -34,7 +34,7 @@ T = {
   'plug': ('06 · Plug & play', 'Couple. Discover.', 'Generate in 3 seconds.', 'Fluid, 48 V DC and CAN data in one push.'),
   'app': ('07 · AIoT', 'A brain in every module.', 'A fleet in your pocket.', 'Digital twin · cloud nowcasting · predictive care.'),
   'field': ('08 · Modular scale', 'From one rooftop', 'to a village grid.', '1 → 8 → 48 modules, tracking in sync.'),
-  'out1': 'Bend sunlight.', 'out2': 'Plug in the future.', 'out_s': 'Smart · Affordable · Renewable', 'url': 'heliova-id.web.app',
+  'out1': 'Bend sunlight.', 'out2': 'Plug in the future.', 'out_s': 'Smart · Affordable · Renewable', 'url': 'heliova-apps.web.app',
   'hook': ('Diesel still lights', 'thousands of islands.'), 'cta': 'Try the live demo',
  },
  'id': {
@@ -47,7 +47,7 @@ T = {
   'plug': ('06 · Plug & play', 'Sambung. Terdeteksi.', 'Menghasilkan dalam 3 detik.', 'Fluida, DC 48 V, dan data CAN sekali dorong.'),
   'app': ('07 · AIoT', 'Otak di setiap modul.', 'Armada di saku Anda.', 'Digital twin · prakiraan awan · perawatan prediktif.'),
   'field': ('08 · Skala modular', 'Dari satu atap', 'hingga jaringan desa.', '1 → 8 → 48 modul, melacak serempak.'),
-  'out1': 'Pusatkan sinar surya.', 'out2': 'Sambungkan masa depan.', 'out_s': 'Cerdas · Terjangkau · Terbarukan', 'url': 'heliova-id.web.app',
+  'out1': 'Pusatkan sinar surya.', 'out2': 'Sambungkan masa depan.', 'out_s': 'Cerdas · Terjangkau · Terbarukan', 'url': 'heliova-apps.web.app',
   'hook': ('Diesel masih menerangi', 'ribuan pulau.'), 'cta': 'Coba demo langsung',
  }}[LANG]
 
