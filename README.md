@@ -51,7 +51,7 @@ python print/shot_app.py && python print/render_print.py
 Angka v2 (target desain, bukan hasil uji): 500 W<sub>e</sub> + 1,3 kW<sub>th</sub> per modul, ≈55% surya-ke-energi berguna, ≈ Rp 9 jt/modul, ≈1,2 t CO₂/modul/tahun.
 
 ## Asumsi yang perlu dicek tim
-- **Angka performa adalah target desain/simulasi, bukan hasil uji lapangan:** 250 W_e + 450 W_th per pod, ~200 suns, efisiensi gabungan 72%, ±0,1°, biaya ≈ Rp 6,5 jt/pod, CO₂ 0,55 t/pod/tahun. Sesuaikan dengan data prototipe nyata.
+- **Angka performa adalah target desain/simulasi, bukan hasil uji lapangan.** v2 (aktif): 500 W_e + 1,3 kW_th per modul trough, ~32× line focus, ≈55% surya-ke-energi berguna, ±0,1°, ≈ Rp 9 jt/modul, ≈1,2 t CO₂/modul/tahun. (v1 pod, arsip: 250 W_e + 450 W_th, ~200 suns.) Sesuaikan dengan data prototipe nyata.
 - Fakta latar: iradiasi rata-rata Indonesia ±4,8 kWh/m²/hari (ESDM), 17.000+ pulau, PLTS CSP komersial umumnya >50 MW.
 - Placeholder yang perlu diisi: nama anggota, institusi, dan kontak (poster, brosur, footer web).
 - Data di app adalah simulasi (mode demo) dan diberi label "DEMO MODE".
